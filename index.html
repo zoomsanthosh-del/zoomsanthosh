@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRAMES TODAY | Royal Bespoke Framing, Gifts &amp; 1,240+ Catalog — Nathakadaiyur</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Leaflet CSS for Interactive Showroom Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070709',
+            charcoal: '#0E0E12',
+            surface: '#15151B',
+            surfaceLight: '#1E1E27',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D27A',
+              champagne: '#E8CFA0',
+              dark: '#997A1E',
+              antique: '#AA8220'
+            },
+            parchment: '#F8F5EE',
+            muted: '#A3A098'
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base royal obsidian styling & horizontal overflow prevention */
+    html, body {
+      max-width: 100%;
+      overflow-x: clip;
+      background-color: #070709;
+      color: #F8F5EE;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    /* Fullscreen ambient overlay for light golden-white snow, mouse trail & order confetti */
+    #ambient-effects-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Subtle royal obsidian & gold filigree background */
+    .royal-filigree-bg {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(212, 175, 55, 0.08), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(170, 130, 32, 0.06), transparent 40%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 175, 55, 0.018) 0px,
+          rgba(212, 175, 55, 0.018) 1px,
+          transparent 1px,
+          transparent 26px
+        );
+    }
+
+    /* Shimmering gold sweep across primary buttons */
+    @keyframes goldSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      62%, 100% { transform: translateX(240%) skewX(-20deg); }
+    }
+
+    .gold-shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 252, 232, 0.45), transparent);
+      animation: goldSweep 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Imperial gold card border & gentle hover lift */
+    .royal-card {
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.85);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+    }
+    .royal-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(243, 210, 122, 0.65);
+      box-shadow: 0 16px 34px -10px rgba(212, 175, 55, 0.16);
+    }
+
+    .editorial-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.5), transparent);
+    }
+
+    /* Compact, uniformly framed catalog image boxes (aspect-[4/3], max-h-40 sm:max-h-48) */
+    .catalog-thumb-box {
+      aspect-ratio: 4 / 3;
+      max-height: 160px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      background-color: #070709;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-thumb-box {
+        max-height: 192px;
+      }
+    }
+
+    .catalog-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .royal-card:hover .catalog-thumb-box img {
+      transform: scale(1.04);
+    }
+
+    /* Mobile Frame (375px) preview mode */
+    .app-simulator-frame {
+      max-width: 375px !important;
+      width: 100% !important;
+      margin: 1rem auto !important;
+      border-radius: 34px !important;
+      border: 8px solid #26252F !important;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.45), 0 24px 60px rgba(0, 0, 0, 0.92) !important;
+      overflow-x: clip !important;
+    }
+
+    /* Modal & Drawer animations */
+    @keyframes panelReveal {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .panel-reveal {
+      animation: panelReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawerSlideIn {
+      from { transform: translateX(100%); opacity: 0.7; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .drawer-slide-in {
+      animation: drawerSlideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0E0E12; }
+    ::-webkit-scrollbar-thumb { background: #2A2933; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+    /* Leaflet dark map theme */
+    .leaflet-container { background: #0b0d12; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+      background: #15151B;
+      color: #F8F5EE;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full flex flex-col royal-filigree-bg selection:bg-gold selection:text-obsidian relative">
+
+  <!-- Fullscreen Canvas: Light Golden-White Snow, Gold/Champagne Mouse Trail & Order Celebration Burst -->
+  <canvas id="ambient-effects-canvas" aria-hidden="true"></canvas>
+
+  <!-- 1. TOP VIEW-MODE SWITCHER BAR (AUTO / FULL VS MOBILE FRAME 375PX) -->
+  <div class="w-full bg-[#111116] border-b border-gold/25 px-3 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-50">
+    <div class="flex items-center gap-2 text-xs text-gold-champagne">
+      <i class="fa-solid fa-mobile-screen-button text-gold"></i>
+      <span class="font-medium">Viewport Preview Mode:</span>
+      <span id="view-mode-status" class="text-gold-light font-semibold">Auto / Full Screen</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button
+        type="button"
+        id="btn-mode-auto"
+        onclick="setViewMode('auto')"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold text-obsidian border border-gold transition-all cursor-pointer"
+      >
+        Auto / Full
+      </button>
+      <button
+        type="button"
+        id="btn-mode-mobile"
+        onclick="setViewMode('mobile')"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-parchment border border-gold/30 hover:border-gold transition-all cursor-pointer"
+      >
+        Mobile Frame (375px)
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION ROOT CONTAINER -->
+  <div id="app-root" class="w-full flex-1 flex flex-col bg-obsidian/90 transition-all duration-300">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-charcoal border-b border-gold/20 text-[11px] sm:text-xs text-muted py-2 px-3 sm:px-6">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+          <span class="flex items-center gap-1.5 text-parchment">
+            <i class="fa-solid fa-location-dot text-gold"></i>
+            <span>Muthur Road / Erode Main Rd, Nathakadaiyur, Kangayam Taluk, Tiruppur Dt, TN</span>
+          </span>
+          <span class="hidden md:inline text-gold/35">•</span>
+          <span class="text-gold-light font-semibold">1,240+ Curated Items</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="tel:+919940942527" class="hover:text-gold text-parchment transition-colors">
+            <i class="fa-solid fa-phone text-gold mr-1"></i> +91 99409 42527
+          </a>
+          <a href="https://wa.me/919940942527" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline font-medium">
+            <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN EXECUTIVE HEADER -->
+    <header class="bg-obsidian/95 backdrop-blur-md border-b border-gold/25 sticky top-11 z-40">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+
+        <!-- FRAMES TODAY Brand Emblem -->
+        <a href="#top" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-surface border border-gold/60 p-1 flex items-center justify-center shadow-lg group-hover:border-gold-light transition-all">
+            <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Frames Today Logo">
+              <path d="M60 20 C40 5, 20 10, 25 22 C28 29, 45 26, 60 22 Z" fill="#e11d48" />
+              <path d="M60 20 C80 5, 100 10, 95 22 C92 29, 75 26, 60 22 Z" fill="#e11d48" />
+              <rect x="22" y="25" width="76" height="8" rx="2" fill="#D4AF37" />
+              <rect x="26" y="33" width="68" height="60" rx="5" fill="#070709" stroke="#D4AF37" stroke-width="4" />
+              <text x="60" y="72" font-family="Cinzel, serif" font-weight="800" font-size="26" fill="#F3D27A" text-anchor="middle">FT</text>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-bold text-sm sm:text-xl tracking-wider text-parchment group-hover:text-gold-light transition-colors">
+              FRAMES <span class="text-gold">TODAY</span>
+            </div>
+            <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-champagne/80">
+              Bespoke Framing &amp; Gifts • Nathakadaiyur
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-xs uppercase tracking-widest font-semibold text-parchment/80">
+          <a href="#collections" class="hover:text-gold transition-colors">Collections</a>
+          <a href="#catalog" class="hover:text-gold transition-colors">1,240+ Catalog</a>
+          <a href="#craft" class="hover:text-gold transition-colors">Craft &amp; Editor</a>
+          <a href="#location" class="hover:text-gold transition-colors">Location Map</a>
+        </nav>
+
+        <!-- Action Controls: Snow Toggle, My Order, Royal Bag -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="toggleSnowEffect()"
+            id="snow-toggle-btn"
+            class="px-2.5 sm:px-3 py-2 rounded-lg border border-gold/40 bg-surface hover:border-gold text-xs text-gold-champagne font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+            title="Toggle Light Golden-White Snow"
+          >
+            <i id="snow-icon" class="fa-solid fa-snowflake text-gold-light"></i>
+            <span id="snow-label" class="hidden sm:inline">Snow On</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openOrderModal()"
+            class="px-2.5 sm:px-3 py-2 rounded-lg border border-gold/40 bg-surfaceLight hover:bg-gold hover:text-obsidian text-xs uppercase tracking-wider text-gold-light font-semibold flex items-center gap-1.5 transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-receipt"></i>
+            <span class="hidden sm:inline">My Order</span>
+            <span id="header-order-badge" class="hidden bg-gold text-obsidian text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="toggleBagDrawer(true)"
+            class="gold-shimmer-btn px-3 sm:px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold via-gold-light to-gold-antique hover:brightness-105 text-obsidian font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-lg transition-all cursor-pointer"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Bag</span>
+            <span id="header-bag-count" class="bg-obsidian text-gold-light text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative overflow-hidden bg-gradient-to-b from-charcoal via-obsidian to-obsidian border-b border-gold/20 py-9 sm:py-14">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+
+        <div class="lg:col-span-7 space-y-4 text-left">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-gold/35 text-[11px] text-gold-champagne uppercase tracking-wider">
+            <i class="fa-solid fa-crown text-gold text-[10px]"></i>
+            <span>Muthur Road / Erode Main Rd, Nathakadaiyur • FRAMES TODAY</span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight text-parchment">
+            Royal Frames, Acrylic Art &amp; <span class="font-serif italic text-gold-light">Bespoke Gifts</span>
+          </h1>
+
+          <p class="text-muted text-xs sm:text-sm leading-relaxed max-w-2xl">
+            Browse 1,240+ items across 6 royal categories. Upload your photo, adjust zoom, pan, brightness, contrast, warmth, rotation &amp; flip live, edit customer orders anytime, and order directly on WhatsApp.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <a href="#catalog" class="gold-shimmer-btn px-5 py-3 rounded-lg bg-gradient-to-r from-gold via-gold-light to-gold-antique text-obsidian font-bold text-xs uppercase tracking-widest shadow-lg hover:brightness-105 transition-all">
+              Explore 1,240+ Items <i class="fa-solid fa-arrow-down ml-1"></i>
+            </a>
+            <button
+              type="button"
+              onclick="openFirstProductModal()"
+              class="px-4 py-3 rounded-lg bg-surface hover:bg-surfaceLight text-gold-light border border-gold/40 text-xs uppercase tracking-widest font-semibold transition-all cursor-pointer"
+            >
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Photo Editor
+            </button>
+            <a href="#location" class="px-4 py-3 rounded-lg bg-obsidian border border-white/15 text-parchment hover:border-gold/40 text-xs uppercase tracking-widest font-semibold transition-all">
+              <i class="fa-solid fa-map-pin text-gold mr-1"></i> Showroom Map
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact Hero Feature Card -->
+        <div class="lg:col-span-5">
+          <div class="royal-card bg-surface p-2.5 sm:p-3 rounded-2xl shadow-2xl overflow-hidden">
+            <div class="relative h-48 sm:h-64 w-full rounded-xl overflow-hidden bg-obsidian">
+              <img
+                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80"
+                onerror="this.src='https://placehold.co/800x480/15151B/F3D27A?text=FRAMES+TODAY';"
+                alt="FRAMES TODAY Bespoke Frame & Gift Showcase"
+                class="w-full h-full object-cover"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-transparent"></div>
+              <div class="absolute bottom-3 left-3.5 right-3.5">
+                <span class="px-2 py-0.5 rounded bg-obsidian/90 border border-gold/40 text-[10px] text-gold-light font-bold uppercase tracking-wider">
+                  FRAMES TODAY Bespoke Craft
+                </span>
+                <div class="font-display text-base sm:text-lg text-parchment font-bold mt-1">Obsidian &amp; Imperial Gold Frames</div>
+                <div class="text-[11px] text-muted">Nathakadaiyur • Kangayam Taluk, Tiruppur Dt</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 6 SIGNATURE COLLECTIONS -->
+    <section id="collections" class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-9">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+        <div>
+          <span class="text-xs font-semibold text-gold uppercase tracking-widest">6 Royal Departments</span>
+          <h2 class="font-display text-xl sm:text-3xl font-bold text-parchment mt-1">Signature Collections</h2>
+        </div>
+        <p class="text-xs text-muted">Tap any category to filter the 1,240+ catalog below.</p>
+      </div>
+
+      <div id="collection-tiles" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <div class="editorial-divider max-w-7xl mx-auto w-full"></div>
+
+    <!-- 1,240+ ITEM CATALOG WORKBENCH -->
+    <section id="catalog" class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-9">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-semibold text-gold uppercase tracking-widest">Complete Inventory</span>
+          <h2 class="font-display text-xl sm:text-3xl font-bold text-parchment mt-1">1,240+ Catalog Items</h2>
+        </div>
+        <div id="catalog-count-label" class="text-xs text-gold-champagne font-medium">
+          Showing items...
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Search, Price Filter & Sort Bar -->
+      <div class="bg-surface border border-gold/25 rounded-2xl p-3 sm:p-4 mb-6 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5 relative">
+          <i class="fa-solid fa-magnifying-glass text-muted text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="catalog-search"
+            oninput="applyFiltersAndRender()"
+            placeholder="Search SKU (FT-0001), frame, acrylic, gift, clock, toy..."
+            class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm text-parchment placeholder:text-muted outline-none transition-colors"
+          >
+        </div>
+
+        <div class="md:col-span-4 flex flex-wrap items-center gap-1.5">
+          <button type="button" data-price="all" onclick="setPriceFilter('all')" class="price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-gold text-obsidian transition-all cursor-pointer">All Prices</button>
+          <button type="button" data-price="under500" onclick="setPriceFilter('under500')" class="price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-obsidian text-parchment border border-white/15 hover:border-gold transition-all cursor-pointer">Under ₹500</button>
+          <button type="button" data-price="500to1200" onclick="setPriceFilter('500to1200')" class="price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-obsidian text-parchment border border-white/15 hover:border-gold transition-all cursor-pointer">₹500–₹1,200</button>
+          <button type="button" data-price="1200plus" onclick="setPriceFilter('1200plus')" class="price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-obsidian text-parchment border border-white/15 hover:border-gold transition-all cursor-pointer">₹1,200+</button>
+        </div>
+
+        <div class="md:col-span-3 flex items-center gap-2">
+          <select
+            id="catalog-sort"
+            onchange="applyFiltersAndRender()"
+            class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-xl px-3 py-2.5 text-xs text-parchment outline-none cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="title-asc">Name: A to Z</option>
+          </select>
+          <button
+            type="button"
+            onclick="resetCatalogFilters()"
+            class="px-3 py-2.5 rounded-xl bg-surfaceLight hover:bg-gold hover:text-obsidian border border-gold/30 text-xs text-gold-light font-semibold transition-all cursor-pointer shrink-0"
+            title="Reset Filters"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 2-Column Mobile / Multi-Column Desktop Product Grid -->
+      <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Pagination Controls -->
+      <div id="catalog-pagination" class="mt-7 flex flex-wrap items-center justify-center gap-2">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- CRAFT & LIVE PHOTO EDITOR SECTION -->
+    <section id="craft" class="bg-charcoal border-y border-gold/20 py-9">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6">
+        <div class="mb-5">
+          <span class="text-xs font-semibold text-gold uppercase tracking-widest">Bespoke Workflow</span>
+          <h2 class="font-display text-xl sm:text-3xl font-bold text-parchment mt-1">FRAMES TODAY Craft &amp; Live Editor</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div class="royal-card bg-surface p-4 sm:p-5 rounded-2xl space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold-light flex items-center justify-center font-display font-bold text-sm">01</div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-parchment">Upload &amp; Edit Live</h3>
+            <p class="text-xs text-muted leading-relaxed">Select any item or drag-and-drop a photo from your device. Tune zoom, pan, brightness, contrast, saturation/warmth, rotation, and flip in real time.</p>
+          </div>
+          <div class="royal-card bg-surface p-4 sm:p-5 rounded-2xl space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold-light flex items-center justify-center font-display font-bold text-sm">02</div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-parchment">Royal Framing &amp; Finishing</h3>
+            <p class="text-xs text-muted leading-relaxed">Precision archival prints, crystal-clear acrylic art, custom clocks, gift hampers, and toys crafted with antique gold and obsidian finishes.</p>
+          </div>
+          <div class="royal-card bg-surface p-4 sm:p-5 rounded-2xl space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold-light flex items-center justify-center font-display font-bold text-sm">03</div>
+            <h3 class="font-display text-base sm:text-lg font-bold text-parchment">Editable Order &amp; WhatsApp</h3>
+            <p class="text-xs text-muted leading-relaxed">Customers can add, remove, update quantities, change customization notes/photos, and edit submitted order details before ordering on WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADDRESS, LANDMARK & INTERACTIVE LEAFLET MAP SECTION -->
+    <section id="location" class="max-w-7xl mx-auto w-full px-3 sm:px-6 py-9">
+      <div class="royal-card bg-surface rounded-2xl p-4 sm:p-7 space-y-5 shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+          <div class="lg:col-span-7 space-y-3">
+            <span class="text-xs font-semibold text-gold uppercase tracking-widest">Showroom Location &amp; Landmark</span>
+            <h2 class="font-display text-xl sm:text-3xl font-bold text-parchment">FRAMES TODAY — Nathakadaiyur</h2>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Visit FRAMES TODAY on Muthur Road / Erode Main Rd in Nathakadaiyur for bespoke frames, LED acrylics, personalized gifts, clocks, toys, and corporate hampers.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+              <div class="bg-obsidian border border-gold/20 p-3.5 rounded-xl space-y-1">
+                <div class="text-gold font-bold uppercase"><i class="fa-solid fa-map-pin mr-1"></i> Showroom Address</div>
+                <p class="text-parchment">Muthur Road / Erode Main Rd,<br>Nathakadaiyur, Kangayam Taluk,<br>Tiruppur District, Tamil Nadu</p>
+              </div>
+              <div class="bg-obsidian border border-gold/20 p-3.5 rounded-xl space-y-1">
+                <div class="text-gold font-bold uppercase"><i class="fa-solid fa-landmark mr-1"></i> Key Landmarks</div>
+                <p class="text-parchment">Muthur Road Corridor, Nathakadaiyur<br>Erode–Kangayam Highway Access</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-obsidian border border-gold/25 p-4 rounded-xl space-y-3">
+            <div class="font-display text-base font-bold text-parchment">FRAMES TODAY Direct Desk</div>
+            <p class="text-xs text-muted">Order &amp; Inquiry Line • <strong class="text-gold-light">+91 99409 42527</strong></p>
+            <a href="https://wa.me/919940942527" target="_blank" rel="noopener noreferrer" class="gold-shimmer-btn w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Chat on WhatsApp
+            </a>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="tel:+919940942527" class="py-2 rounded-lg bg-surface border border-gold/40 text-gold-light text-xs font-semibold flex items-center justify-center gap-1.5 hover:border-gold transition-colors">
+                <i class="fa-solid fa-phone"></i> Call Store
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Muthur+Road+Nathakadaiyur+Kangayam+Tiruppur+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="py-2 rounded-lg bg-surface border border-gold/40 text-parchment text-xs font-semibold flex items-center justify-center gap-1.5 hover:border-gold transition-colors">
+                <i class="fa-solid fa-diamond-turn-right text-gold"></i> Google Maps
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Leaflet Interactive Map + Clean Schematic Fallback -->
+        <div class="rounded-xl overflow-hidden border border-gold/30 h-64 sm:h-72 w-full relative">
+          <div id="nathakadaiyur-map" class="w-full h-full z-10"></div>
+
+          <div id="fallback-map" class="hidden absolute inset-0 bg-gradient-to-br from-[#0b0e16] via-[#10121a] to-[#15151B] p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gold font-bold uppercase tracking-wider"><i class="fa-solid fa-compass mr-1"></i> Nathakadaiyur Schematic Map</span>
+              <span class="text-muted font-mono">11.0842° N, 77.5968° E</span>
+            </div>
+            <div class="my-auto text-center space-y-2">
+              <div class="w-11 h-11 rounded-full bg-gold/20 border border-gold text-gold-light flex items-center justify-center mx-auto text-base">
+                <i class="fa-solid fa-crown"></i>
+              </div>
+              <div class="font-display font-bold text-parchment text-sm sm:text-base">FRAMES TODAY</div>
+              <div class="text-xs text-muted">Muthur Road / Erode Main Rd • Nathakadaiyur • Kangayam Taluk, Tiruppur Dt, TN</div>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-gold-champagne">Landmark: Muthur Rd Junction, Nathakadaiyur</span>
+              <a href="https://www.google.com/maps/search/?api=1&query=Muthur+Road+Nathakadaiyur+Kangayam+Tiruppur+Tamil+Nadu" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline font-semibold">
+                Open Maps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-charcoal border-t border-gold/20 py-7 text-xs text-muted mt-auto">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded bg-surface border border-gold/40 flex items-center justify-center font-display font-bold text-gold">FT</div>
+          <div>
+            <div class="font-display font-bold text-parchment text-sm">FRAMES TODAY</div>
+            <div>Muthur Road / Erode Main Rd, Nathakadaiyur, Kangayam Taluk, Tiruppur Dt, TN • +91 99409 42527</div>
+          </div>
+        </div>
+        <div>&copy; 2026 FRAMES TODAY. Royal Obsidian &amp; Imperial Gold Storefront.</div>
+      </div>
+    </footer>
+
+  </div><!-- END #app-root -->
+
+  <!-- PRODUCT CUSTOMIZATION & REAL-TIME CANVAS IMAGE EDITOR MODAL -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+    <div class="fixed inset-0 bg-obsidian/85 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-2.5 sm:p-4 relative z-10">
+      <div class="panel-reveal bg-surface border border-gold/40 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+
+        <!-- Left Column: Live Canvas Photo Editor & Device Upload -->
+        <div class="md:col-span-7 bg-obsidian p-3.5 sm:p-5 flex flex-col justify-between overflow-y-auto border-b md:border-b-0 md:border-r border-gold/20">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-gold-light">
+                <i class="fa-solid fa-sliders mr-1"></i> Live Canvas Photo Editor
+              </span>
+              <button
+                type="button"
+                onclick="resetPhotoEditor()"
+                class="px-2.5 py-1 rounded-md bg-surface hover:bg-surfaceLight border border-gold/30 text-[11px] text-gold-champagne font-semibold cursor-pointer"
+              >
+                <i class="fa-solid fa-rotate-left mr-1"></i> Reset
+              </button>
+            </div>
+
+            <!-- Interactive Canvas Stage (Supports Drag-and-Drop & Pan) -->
+            <div
+              id="photo-drop-zone"
+              class="relative w-full aspect-[4/3] max-h-64 sm:max-h-72 rounded-xl overflow-hidden border border-gold/40 bg-[#070709] flex items-center justify-center select-none"
+            >
+              <canvas id="live-photo-canvas" class="w-full h-full object-contain cursor-grab active:cursor-grabbing"></canvas>
+              <div id="drop-overlay-hint" class="hidden absolute inset-0 bg-obsidian/85 border-2 border-dashed border-gold flex flex-col items-center justify-center text-center p-4 pointer-events-none">
+                <i class="fa-solid fa-cloud-arrow-up text-2xl text-gold-light mb-1.5"></i>
+                <p class="text-xs font-bold text-parchment">Drop Your Photo Here</p>
+                <p class="text-[11px] text-muted">PNG, JPG, WEBP supported</p>
+              </div>
+            </div>
+
+            <!-- Upload Button & Rotate/Flip Quick Controls -->
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <label class="gold-shimmer-btn px-3.5 py-2 rounded-lg bg-gradient-to-r from-gold via-gold-light to-gold-antique text-obsidian font-bold text-xs uppercase tracking-wider cursor-pointer inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-upload"></i> Upload Photo
+                <input type="file" id="customer-photo-input" accept="image/*" onchange="handlePhotoFileSelect(event)" class="hidden">
+              </label>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="rotatePhoto(-90)" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceLight border border-white/15 text-xs text-parchment cursor-pointer" title="Rotate Left">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                <button type="button" onclick="rotatePhoto(90)" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceLight border border-white/15 text-xs text-parchment cursor-pointer" title="Rotate Right">
+                  <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button type="button" onclick="toggleFlipPhoto('h')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceLight border border-white/15 text-xs text-parchment cursor-pointer" title="Flip Horizontal">
+                  <i class="fa-solid fa-arrows-left-right"></i>
+                </button>
+                <button type="button" onclick="toggleFlipPhoto('v')" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceLight border border-white/15 text-xs text-parchment cursor-pointer" title="Flip Vertical">
+                  <i class="fa-solid fa-arrows-up-down"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sliders: Zoom, Pan X, Pan Y, Brightness, Contrast, Saturation/Warmth -->
+            <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-[11px]">
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Zoom</span><span id="val-zoom" class="text-gold-light font-semibold">100%</span></div>
+                <input type="range" id="ctrl-zoom" min="50" max="250" value="100" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Pan X</span><span id="val-panx" class="text-gold-light font-semibold">0</span></div>
+                <input type="range" id="ctrl-panx" min="-150" max="150" value="0" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Pan Y</span><span id="val-pany" class="text-gold-light font-semibold">0</span></div>
+                <input type="range" id="ctrl-pany" min="-150" max="150" value="0" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Brightness</span><span id="val-brightness" class="text-gold-light font-semibold">100%</span></div>
+                <input type="range" id="ctrl-brightness" min="40" max="160" value="100" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Contrast</span><span id="val-contrast" class="text-gold-light font-semibold">100%</span></div>
+                <input type="range" id="ctrl-contrast" min="40" max="170" value="100" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+
+              <div class="bg-surface border border-white/10 p-2 rounded-lg">
+                <div class="flex justify-between text-muted mb-1"><span>Saturation/Warmth</span><span id="val-saturation" class="text-gold-light font-semibold">105%</span></div>
+                <input type="range" id="ctrl-saturation" min="0" max="200" value="105" oninput="syncEditorFromControls()" class="w-full accent-gold cursor-pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Item Details, Finish/Size & Customization Note -->
+        <div class="md:col-span-5 p-4 sm:p-5 flex flex-col justify-between overflow-y-auto space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="modal-product-sku" class="text-[11px] font-mono text-gold bg-obsidian px-2 py-0.5 rounded border border-gold/30">FT-0001</span>
+                  <span id="modal-product-category" class="text-[11px] text-muted uppercase tracking-wider">Category</span>
+                </div>
+                <h3 id="modal-product-title" class="font-display text-lg sm:text-xl font-bold text-parchment mt-1.5">Product Title</h3>
+              </div>
+              <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-lg bg-obsidian border border-white/15 text-muted hover:text-parchment flex items-center justify-center cursor-pointer shrink-0">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div id="modal-product-price" class="text-xl font-bold text-gold-light">₹499</div>
+            <p id="modal-product-desc" class="text-xs text-muted leading-relaxed"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-gold-champagne font-semibold mb-1">Size / Variant</label>
+                <select id="modal-size-select" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-2.5 py-2 text-xs text-parchment outline-none">
+                  <option value="8x12 Inch (Standard)">8x12 Inch (Standard)</option>
+                  <option value="12x18 Inch (Royal)">12x18 Inch (Royal)</option>
+                  <option value="16x24 Inch (Gallery)">16x24 Inch (Gallery)</option>
+                  <option value="Custom Gift Edition">Custom Gift Edition</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] uppercase tracking-wider text-gold-champagne font-semibold mb-1">Finish / Moulding</label>
+                <select id="modal-finish-select" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-2.5 py-2 text-xs text-parchment outline-none">
+                  <option value="Antique Gold &amp; Obsidian">Antique Gold &amp; Obsidian</option>
+                  <option value="Royal Matte Black">Royal Matte Black</option>
+                  <option value="Champagne Gold">Champagne Gold</option>
+                  <option value="Gloss Acrylic Finish">Gloss Acrylic Finish</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-gold-champagne font-semibold mb-1">Customization Note / Text</label>
+              <textarea
+                id="modal-custom-note"
+                rows="2"
+                placeholder="Name engraving, message, border style, or delivery note..."
+                class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-3 py-2 text-xs text-parchment placeholder:text-muted outline-none resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center justify-between bg-obsidian border border-white/10 rounded-xl px-3 py-2">
+              <span class="text-xs text-parchment font-semibold">Quantity</span>
+              <div class="flex items-center gap-2.5">
+                <button type="button" onclick="stepModalQty(-1)" class="w-7 h-7 rounded bg-surface border border-gold/30 text-gold-light font-bold text-xs cursor-pointer">-</button>
+                <span id="modal-qty-val" class="text-sm font-bold text-parchment w-5 text-center">1</span>
+                <button type="button" onclick="stepModalQty(1)" class="w-7 h-7 rounded bg-surface border border-gold/30 text-gold-light font-bold text-xs cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="addCustomizedItemToBag()" class="gold-shimmer-btn py-3 rounded-lg bg-gradient-to-r from-gold via-gold-light to-gold-antique text-obsidian font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-bag-shopping"></i> Add to Bag
+            </button>
+            <button type="button" onclick="orderSingleItemWhatsApp()" class="py-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp Order
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER (WITH CUSTOMER ORDER EDITING) -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="fixed inset-0 bg-obsidian/80 backdrop-blur-sm" onclick="toggleBagDrawer(false)"></div>
+    <div class="drawer-slide-in fixed inset-y-0 right-0 w-full max-w-md bg-surface border-l border-gold/30 shadow-2xl z-10 flex flex-col justify-between">
+
+      <div class="p-4 border-b border-gold/20 flex items-center justify-between bg-charcoal">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-gold"></i>
+          <h3 class="font-display font-bold text-base text-parchment">FRAMES TODAY Bag</h3>
+        </div>
+        <button type="button" onclick="toggleBagDrawer(false)" class="w-8 h-8 rounded-lg bg-surface border border-white/15 text-muted hover:text-parchment flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="bag-items-container" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div class="p-4 border-t border-gold/20 bg-charcoal space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Estimated Total</span>
+          <span id="bag-subtotal" class="font-bold text-lg text-gold-light">₹0</span>
+        </div>
+        <button type="button" onclick="confirmBagOrder()" class="gold-shimmer-btn w-full py-3 rounded-lg bg-gradient-to-r from-gold via-gold-light to-gold-antique text-obsidian font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg cursor-pointer">
+          <i class="fa-solid fa-pen-to-square"></i> Confirm &amp; Edit Order
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CUSTOMER ORDER CONFIRMATION & LIVE ORDER EDITOR MODAL -->
+  <div id="order-editor-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="fixed inset-0 bg-obsidian/85 backdrop-blur-sm" onclick="closeOrderModal()"></div>
+    <div class="min-h-full flex items-center justify-center p-2.5 sm:p-5 relative z-10">
+      <div class="panel-reveal bg-surface border border-gold/40 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+
+        <div class="p-4 sm:p-5 bg-charcoal border-b border-gold/25 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-gold-light">Customer Order Desk</span>
+            <h3 id="order-modal-title" class="font-display text-lg sm:text-xl font-bold text-parchment">Review &amp; Edit Your Order</h3>
+          </div>
+          <button type="button" onclick="closeOrderModal()" class="w-8 h-8 rounded-lg bg-surface border border-white/15 text-muted hover:text-parchment flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+          <!-- Customer Details Form -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-gold-champagne font-semibold uppercase tracking-wider mb-1">Customer Name</label>
+              <input type="text" id="cust-name" oninput="syncCustomerMeta()" placeholder="Your Name" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-3 py-2 text-parchment outline-none">
+            </div>
+            <div>
+              <label class="block text-gold-champagne font-semibold uppercase tracking-wider mb-1">Phone / WhatsApp</label>
+              <input type="tel" id="cust-phone" oninput="syncCustomerMeta()" placeholder="+91 9XXXXXXXXX" class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-3 py-2 text-parchment outline-none">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-gold-champagne font-semibold uppercase tracking-wider mb-1">Delivery / Pickup Address or Note</label>
+              <input type="text" id="cust-address" oninput="syncCustomerMeta()" placeholder="Nathakadaiyur / Kangayam / Tiruppur address or pickup preference..." class="w-full bg-obsidian border border-white/15 focus:border-gold rounded-lg px-3 py-2 text-parchment outline-none">
+            </div>
+          </div>
+
+          <!-- Editable Order Line Items -->
+          <div id="order-line-items" class="space-y-2.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-charcoal border-t border-gold/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="text-sm font-bold text-parchment">
+            Order Total: <span id="order-modal-total" class="text-gold-light text-lg">₹0</span>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <button type="button" onclick="saveOrderChangesNotice()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-lg bg-surface hover:bg-surfaceLight border border-gold/40 text-gold-light font-semibold text-xs uppercase tracking-wider cursor-pointer">
+              Save Edits
+            </button>
+            <button type="button" onclick="sendOrderViaWhatsApp()" class="gold-shimmer-btn flex-1 sm:flex-initial px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Send on WhatsApp
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[100] hidden max-w-xs bg-surface border border-gold/60 text-parchment px-4 py-3 rounded-xl shadow-2xl text-xs font-medium flex items-center gap-2.5">
+    <i class="fa-solid fa-sparkles text-gold-light text-sm"></i>
+    <span id="toast-message">Updated</span>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // =========================================================================
+    // 1. FRAMES TODAY STORE CONFIGURATION & 1,240+ CATALOG DATA
+    // =========================================================================
+    const STORE = {
+      name: 'FRAMES TODAY',
+      phoneDisplay: '+91 99409 42527',
+      phoneDigits: '919940942527',
+      location: 'Muthur Road / Erode Main Rd, Nathakadaiyur, Kangayam Taluk, Tiruppur District, Tamil Nadu',
+      coords: [11.0842, 77.5968]
+    };
+
+    const CATEGORIES = [
+      {
+        id: 'photo-frames',
+        label: 'Photo Frames',
+        count: 260,
+        basePrice: 299,
+        icon: 'fa-frame',
+        img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'acrylic-art',
+        label: 'Acrylic & Wall Art',
+        count: 220,
+        basePrice: 549,
+        icon: 'fa-layer-group',
+        img: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'custom-gifts',
+        label: 'Custom Gifts',
+        count: 240,
+        basePrice: 399,
+        icon: 'fa-gift',
+        img: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'clocks-decor',
+        label: 'Clocks & Decor',
+        count: 180,
+        basePrice: 649,
+        icon: 'fa-clock',
+        img: 'https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'kids-toys',
+        label: 'Kids & Toys',
+        count: 170,
+        basePrice: 349,
+        icon: 'fa-puzzle-piece',
+        img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'corporate-hampers',
+        label: 'Corporate & Hampers',
+        count: 170,
+        basePrice: 899,
+        icon: 'fa-award',
+        img: 'https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    function buildCatalog() {
+      const items = [];
+      let skuCounter = 1;
+      CATEGORIES.forEach((cat) => {
+        for (let i = 1; i <= cat.count; i++) {
+          const sku = `FT-${String(skuCounter).padStart(4, '0')}`;
+          const price = cat.basePrice + ((i * 37) % 1450);
+          items.push({
+            id: sku,
+            sku,
+            categoryId: cat.id,
+            categoryLabel: cat.label,
+            title: `${cat.label} Royal Series #${i}`,
+            price,
+            img: cat.img,
+            description: `Bespoke ${cat.label} crafted by FRAMES TODAY in Nathakadaiyur. Upload your photo for live preview and custom order notes.`
+          });
+          skuCounter++;
+        }
+      });
+      return items;
+    }
+
+    const ALL_ITEMS = buildCatalog(); // 1,240 items total
+
+    // =========================================================================
+    // 2. APPLICATION STATE (VIEWPORT, FILTERS, PHOTO EDITOR, BAG & ORDER)
+    // =========================================================================
+    let activeCategory = 'all';
+    let activePriceRange = 'all';
+    let currentPage = 1;
+    const ITEMS_PER_PAGE = 12;
+    let filteredItems = [...ALL_ITEMS];
+
+    let bag = [
+      {
+        lineId: 'LINE-INIT-1',
+        sku: ALL_ITEMS[0].sku,
+        title: ALL_ITEMS[0].title,
+        categoryLabel: ALL_ITEMS[0].categoryLabel,
+        price: ALL_ITEMS[0].price,
+        qty: 1,
+        size: '12x18 Inch (Royal)',
+        finish: 'Antique Gold & Obsidian',
+        note: 'Warm gold border finish',
+        photoDataUrl: ALL_ITEMS[0].img
+      }
+    ];
+
+    let customerOrder = {
+      name: '',
+      phone: '',
+      address: '',
+      items: []
+    };
+
+    let snowEnabled = true;
+    const confettiParticles = [];
+
+    // Active modal item & live photo editor state
+    let modalItem = null;
+    let modalQty = 1;
+    const editorState = {
+      imgObj: new Image(),
+      photoSrc: '',
+      zoom: 100,
+      panX: 0,
+      panY: 0,
+      brightness: 100,
+      contrast: 100,
+      saturation: 105,
+      rotation: 0,
+      flipH: 1,
+      flipV: 1,
+      isDragging: false,
+      dragStartX: 0,
+      dragStartY: 0
+    };
+    editorState.imgObj.crossOrigin = 'anonymous';
+
+    // =========================================================================
+    // 3. INITIALIZATION
+    // =========================================================================
+    window.onload = function () {
+      renderCollectionTiles();
+      renderCategoryTabs();
+      applyFiltersAndRender();
+      renderBag();
+      initLeafletMap();
+      initAmbientEffectsCanvas();
+      initPhotoEditorInteractions();
+    };
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const label = document.getElementById('toast-message');
+      label.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 4. TOP VIEW-MODE SWITCHER (AUTO / FULL VS MOBILE FRAME 375PX)
+    // =========================================================================
+    function setViewMode(mode) {
+      const root = document.getElementById('app-root');
+      const status = document.getElementById('view-mode-status');
+      const btnAuto = document.getElementById('btn-mode-auto');
+      const btnMobile = document.getElementById('btn-mode-mobile');
+
+      if (mode === 'mobile') {
+        root.classList.add('app-simulator-frame');
+        status.textContent = 'Mobile Frame (375px)';
+        btnMobile.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold text-obsidian border border-gold transition-all cursor-pointer';
+        btnAuto.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-parchment border border-gold/30 hover:border-gold transition-all cursor-pointer';
+      } else {
+        root.classList.remove('app-simulator-frame');
+        status.textContent = 'Auto / Full Screen';
+        btnAuto.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold text-obsidian border border-gold transition-all cursor-pointer';
+        btnMobile.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface text-parchment border border-gold/30 hover:border-gold transition-all cursor-pointer';
+      }
+    }
+
+    // =========================================================================
+    // 5. COLLECTIONS & 1,240+ CATALOG RENDERING + FILTERING
+    // =========================================================================
+    function renderCollectionTiles() {
+      const container = document.getElementById('collection-tiles');
+      container.innerHTML = CATEGORIES.map((cat) => `
+        <button
+          type="button"
+          onclick="selectCategoryAndScroll('${cat.id}')"
+          class="royal-card bg-surface rounded-2xl overflow-hidden text-left group cursor-pointer flex flex-col"
+        >
+          <div class="catalog-thumb-box">
+            <img
+              src="${cat.img}"
+              onerror="this.src='https://placehold.co/600x450/15151B/F3D27A?text=FRAMES+TODAY';"
+              alt="${cat.label}"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/90 border border-gold/40 text-[10px] font-bold text-gold-light">
+              ${cat.count} Items
+            </span>
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div>
+              <div class="font-display font-bold text-xs sm:text-sm text-parchment group-hover:text-gold-light transition-colors">${cat.label}</div>
+              <div class="text-[11px] text-muted">From ₹${cat.basePrice}</div>
+            </div>
+            <i class="fa-solid ${cat.icon} text-gold text-xs"></i>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function selectCategoryAndScroll(catId) {
+      activeCategory = catId;
+      currentPage = 1;
+      renderCategoryTabs();
+      applyFiltersAndRender();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderCategoryTabs() {
+      const tabs = document.getElementById('category-tabs');
+      const allTabClass = activeCategory === 'all'
+        ? 'bg-gold text-obsidian border-gold font-bold'
+        : 'bg-surface text-parchment border-gold/25 hover:border-gold font-medium';
+
+      let html = `
+        <button type="button" onclick="setActiveCategory('all')" class="px-3.5 py-2 rounded-xl text-xs border whitespace-nowrap transition-all cursor-pointer ${allTabClass}">
+          All Items (${ALL_ITEMS.length.toLocaleString()})
+        </button>
+      `;
+
+      CATEGORIES.forEach((cat) => {
+        const isActive = activeCategory === cat.id;
+        const cls = isActive
+          ? 'bg-gold text-obsidian border-gold font-bold'
+          : 'bg-surface text-parchment border-gold/25 hover:border-gold font-medium';
+        html += `
+          <button type="button" onclick="setActiveCategory('${cat.id}')" class="px-3.5 py-2 rounded-xl text-xs border whitespace-nowrap transition-all cursor-pointer ${cls}">
+            ${cat.label} (${cat.count})
+          </button>
+        `;
+      });
+
+      tabs.innerHTML = html;
+    }
+
+    function setActiveCategory(catId) {
+      activeCategory = catId;
+      currentPage = 1;
+      renderCategoryTabs();
+      applyFiltersAndRender();
+    }
+
+    function setPriceFilter(rangeKey) {
+      activePriceRange = rangeKey;
+      currentPage = 1;
+      document.querySelectorAll('.price-pill').forEach((btn) => {
+        const match = btn.getAttribute('data-price') === rangeKey;
+        btn.className = match
+          ? 'price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-gold text-obsidian transition-all cursor-pointer'
+          : 'price-pill px-2.5 py-2 rounded-lg text-[11px] font-semibold bg-obsidian text-parchment border border-white/15 hover:border-gold transition-all cursor-pointer';
+      });
+      applyFiltersAndRender();
+    }
+
+    function resetCatalogFilters() {
+      activeCategory = 'all';
+      activePriceRange = 'all';
+      currentPage = 1;
+      document.getElementById('catalog-search').value = '';
+      document.getElementById('catalog-sort').value = 'featured';
+      setPriceFilter('all');
+      renderCategoryTabs();
+      applyFiltersAndRender();
+      showToast('Filters reset to full 1,240+ catalog');
+    }
+
+    function applyFiltersAndRender() {
+      const query = (document.getElementById('catalog-search').value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('catalog-sort').value;
+
+      filteredItems = ALL_ITEMS.filter((item) => {
+        if (activeCategory !== 'all' && item.categoryId !== activeCategory) return false;
+        if (activePriceRange === 'under500' && item.price >= 500) return false;
+        if (activePriceRange === '500to1200' && (item.price < 500 || item.price > 1200)) return false;
+        if (activePriceRange === '1200plus' && item.price <= 1200) return false;
+        if (query) {
+          const hay = `${item.sku} ${item.title} ${item.categoryLabel}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === 'price-asc') filteredItems.sort((a, b) => a.price - b.price);
+      else if (sortBy === 'price-desc') filteredItems.sort((a, b) => b.price - a.price);
+      else if (sortBy === 'title-asc') filteredItems.sort((a, b) => a.title.localeCompare(b.title));
+
+      const totalPages = Math.max(1, Math.ceil(filteredItems.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = 1;
+
+      const start = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filteredItems.slice(start, start + ITEMS_PER_PAGE);
+
+      document.getElementById('catalog-count-label').textContent =
+        `Showing ${filteredItems.length.toLocaleString()} matching items (Page ${currentPage} of ${totalPages})`;
+
+      renderCatalogGrid(pageItems);
+      renderPagination(totalPages);
+    }
+
+    function renderCatalogGrid(items) {
+      const grid = document.getElementById('catalog-grid');
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-surface border border-gold/25 rounded-2xl p-8 text-center space-y-2">
+            <div class="font-display text-base text-parchment font-bold">No matching items found</div>
+            <p class="text-xs text-muted">Try another search keyword or reset your price filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => `
+        <article class="royal-card bg-surface rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="catalog-thumb-box cursor-pointer" onclick="openProductModal('${item.sku}')">
+              <img
+                src="${item.img}"
+                onerror="this.src='https://placehold.co/600x450/15151B/F3D27A?text=FRAMES+TODAY';"
+                alt="${item.title}"
+              >
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/90 border border-gold/40 text-[10px] font-mono text-gold-light">
+                ${item.sku}
+              </span>
+            </div>
+            <div class="p-3">
+              <div class="text-[10px] uppercase tracking-wider text-gold-champagne/80 truncate">${item.categoryLabel}</div>
+              <h3 class="font-semibold text-xs sm:text-sm text-parchment line-clamp-1 mt-0.5">${item.title}</h3>
+              <div class="text-sm sm:text-base font-bold text-gold-light mt-1">₹${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+          <div class="px-3 pb-3 flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="openProductModal('${item.sku}')"
+              class="flex-1 py-2 rounded-lg bg-obsidian hover:bg-surfaceLight border border-gold/35 text-[11px] font-semibold text-gold-light transition-colors cursor-pointer"
+            >
+              <i class="fa-solid fa-crop-simple mr-1"></i> Edit Photo
+            </button>
+            <button
+              type="button"
+              onclick="quickAddToBag('${item.sku}')"
+              class="px-2.5 py-2 rounded-lg bg-gold hover:bg-gold-light text-obsidian text-[11px] font-bold transition-colors cursor-pointer"
+              title="Add to Bag"
+            >
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPagination(totalPages) {
+      const pag = document.getElementById('catalog-pagination');
+      if (totalPages <= 1) {
+        pag.innerHTML = '';
+        return;
+      }
+
+      const maxButtons = 5;
+      let startPage = Math.max(1, currentPage - 2);
+      let endPage = Math.min(totalPages, startPage + maxButtons - 1);
+      if (endPage - startPage < maxButtons - 1) {
+        startPage = Math.max(1, endPage - maxButtons + 1);
+      }
+
+      let html = `
+        <button
+          type="button"
+          onclick="goToPage(${Math.max(1, currentPage - 1)})"
+          ${currentPage === 1 ? 'disabled' : ''}
+          class="px-3 py-1.5 rounded-lg bg-surface border border-gold/30 text-xs text-parchment disabled:opacity-40 cursor-pointer"
+        >
+          Prev
+        </button>
+      `;
+
+      for (let p = startPage; p <= endPage; p++) {
+        const active = p === currentPage;
+        html += `
+          <button
+            type="button"
+            onclick="goToPage(${p})"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+              active
+                ? 'bg-gold text-obsidian border-gold'
+                : 'bg-surface text-parchment border-gold/25 hover:border-gold'
+            }"
+          >
+            ${p}
+          </button>
+        `;
+      }
+
+      html += `
+        <button
+          type="button"
+          onclick="goToPage(${Math.min(totalPages, currentPage + 1)})"
+          ${currentPage === totalPages ? 'disabled' : ''}
+          class="px-3 py-1.5 rounded-lg bg-surface border border-gold/30 text-xs text-parchment disabled:opacity-40 cursor-pointer"
+        >
+          Next
+        </button>
+      `;
+
+      pag.innerHTML = html;
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      applyFiltersAndRender();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // =========================================================================
+    // 6. PRODUCT CUSTOMIZATION & LIVE CANVAS PHOTO EDITOR
+    // =========================================================================
+    function openFirstProductModal() {
+      openProductModal(ALL_ITEMS[0].sku);
+    }
+
+    function openProductModal(sku) {
+      const item = ALL_ITEMS.find((x) => x.sku === sku) || ALL_ITEMS[0];
+      modalItem = item;
+      modalQty = 1;
+
+      document.getElementById('modal-product-sku').textContent = item.sku;
+      document.getElementById('modal-product-category').textContent = item.categoryLabel;
+      document.getElementById('modal-product-title').textContent = item.title;
+      document.getElementById('modal-product-price').textContent = `₹${item.price.toLocaleString()}`;
+      document.getElementById('modal-product-desc').textContent = item.description;
+      document.getElementById('modal-qty-val').textContent = '1';
+      document.getElementById('modal-custom-note').value = '';
+
+      resetPhotoEditor(item.img);
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    function stepModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty-val').textContent = String(modalQty);
+    }
+
+    function resetPhotoEditor(customUrl) {
+      const targetSrc = typeof customUrl === 'string' && customUrl
+        ? customUrl
+        : (editorState.photoSrc || (modalItem ? modalItem.img : ALL_ITEMS[0].img));
+
+      editorState.photoSrc = targetSrc;
+      editorState.zoom = 100;
+      editorState.panX = 0;
+      editorState.panY = 0;
+      editorState.brightness = 100;
+      editorState.contrast = 100;
+      editorState.saturation = 105;
+      editorState.rotation = 0;
+      editorState.flipH = 1;
+      editorState.flipV = 1;
+
+      document.getElementById('ctrl-zoom').value = 100;
+      document.getElementById('ctrl-panx').value = 0;
+      document.getElementById('ctrl-pany').value = 0;
+      document.getElementById('ctrl-brightness').value = 100;
+      document.getElementById('ctrl-contrast').value = 100;
+      document.getElementById('ctrl-saturation').value = 105;
+
+      updateControlLabels();
+      loadEditorImage(targetSrc);
+    }
+
+    function loadEditorImage(src) {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        editorState.imgObj = img;
+        renderPhotoCanvas();
+      };
+      img.onerror = function () {
+        const fallback = new Image();
+        fallback.crossOrigin = 'anonymous';
+        fallback.onload = function () {
+          editorState.imgObj = fallback;
+          renderPhotoCanvas();
+        };
+        fallback.src = 'https://placehold.co/600x450/15151B/F3D27A?text=FRAMES+TODAY';
+      };
+      img.src = src;
+    }
+
+    function syncEditorFromControls() {
+      editorState.zoom = Number(document.getElementById('ctrl-zoom').value);
+      editorState.panX = Number(document.getElementById('ctrl-panx').value);
+      editorState.panY = Number(document.getElementById('ctrl-pany').value);
+      editorState.brightness = Number(document.getElementById('ctrl-brightness').value);
+      editorState.contrast = Number(document.getElementById('ctrl-contrast').value);
+      editorState.saturation = Number(document.getElementById('ctrl-saturation').value);
+      updateControlLabels();
+      renderPhotoCanvas();
+    }
+
+    function updateControlLabels() {
+      document.getElementById('val-zoom').textContent = `${editorState.zoom}%`;
+      document.getElementById('val-panx').textContent = `${editorState.panX}`;
+      document.getElementById('val-pany').textContent = `${editorState.panY}`;
+      document.getElementById('val-brightness').textContent = `${editorState.brightness}%`;
+      document.getElementById('val-contrast').textContent = `${editorState.contrast}%`;
+      document.getElementById('val-saturation').textContent = `${editorState.saturation}%`;
+    }
+
+    function rotatePhoto(deg) {
+      editorState.rotation = (editorState.rotation + deg + 360) % 360;
+      renderPhotoCanvas();
+    }
+
+    function toggleFlipPhoto(axis) {
+      if (axis === 'h') editorState.flipH *= -1;
+      if (axis === 'v') editorState.flipV *= -1;
+      renderPhotoCanvas();
+    }
+
+    function handlePhotoFileSelect(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readUploadedImageFile(file);
+    }
+
+    function readUploadedImageFile(file) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Please select an image file (JPG, PNG, WEBP)');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        editorState.photoSrc = e.target.result;
+        loadEditorImage(e.target.result);
+        showToast('Photo loaded into live canvas editor');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPhotoCanvas() {
+      const canvas = document.getElementById('live-photo-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = 520;
+      const h = 390;
+      canvas.width = w;
+      canvas.height = h;
+
+      ctx.fillStyle = '#070709';
+      ctx.fillRect(0, 0, w, h);
+
+      const img = editorState.imgObj;
+      if (!img || !img.complete || !img.naturalWidth) return;
+
+      ctx.save();
+      ctx.translate(w / 2 + editorState.panX, h / 2 + editorState.panY);
+      ctx.rotate((editorState.rotation * Math.PI) / 180);
+      ctx.scale((editorState.zoom / 100) * editorState.flipH, (editorState.zoom / 100) * editorState.flipV);
+      ctx.filter = `brightness(${editorState.brightness}%) contrast(${editorState.contrast}%) saturate(${editorState.saturation}%)`;
+
+      const scaleFit = Math.min(w / img.naturalWidth, h / img.naturalHeight);
+      const drawW = img.naturalWidth * scaleFit;
+      const drawH = img.naturalHeight * scaleFit;
+      ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+      ctx.restore();
+    }
+
+    function getEditedCanvasDataUrl() {
+      try {
+        const canvas = document.getElementById('live-photo-canvas');
+        return canvas.toDataURL('image/jpeg', 0.85);
+      } catch (e) {
+        return editorState.photoSrc || (modalItem ? modalItem.img : ALL_ITEMS[0].img);
+      }
+    }
+
+    function initPhotoEditorInteractions() {
+      const zone = document.getElementById('photo-drop-zone');
+      const hint = document.getElementById('drop-overlay-hint');
+      const canvas = document.getElementById('live-photo-canvas');
+
+      zone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        hint.classList.remove('hidden');
+      });
+      zone.addEventListener('dragleave', () => {
+        hint.classList.add('hidden');
+      });
+      zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        hint.classList.add('hidden');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) readUploadedImageFile(file);
+      });
+
+      canvas.addEventListener('mousedown', (e) => {
+        editorState.isDragging = true;
+        editorState.dragStartX = e.clientX - editorState.panX;
+        editorState.dragStartY = e.clientY - editorState.panY;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!editorState.isDragging) return;
+        editorState.panX = Math.max(-150, Math.min(150, Math.round(e.clientX - editorState.dragStartX)));
+        editorState.panY = Math.max(-150, Math.min(150, Math.round(e.clientY - editorState.dragStartY)));
+        document.getElementById('ctrl-panx').value = editorState.panX;
+        document.getElementById('ctrl-pany').value = editorState.panY;
+        updateControlLabels();
+        renderPhotoCanvas();
+      });
+      window.addEventListener('mouseup', () => {
+        editorState.isDragging = false;
+      });
+    }
+
+    // =========================================================================
+    // 7. SHOPPING BAG & CUSTOMER-ONLY ORDER EDITING + WHATSAPP
+    // =========================================================================
+    function quickAddToBag(sku) {
+      const item = ALL_ITEMS.find((x) => x.sku === sku);
+      if (!item) return;
+      const existing = bag.find((b) => b.sku === item.sku && b.size === '12x18 Inch (Royal)' && b.finish === 'Antique Gold & Obsidian');
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({
+          lineId: 'LINE-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+          sku: item.sku,
+          title: item.title,
+          categoryLabel: item.categoryLabel,
+          price: item.price,
+          qty: 1,
+          size: '12x18 Inch (Royal)',
+          finish: 'Antique Gold & Obsidian',
+          note: '',
+          photoDataUrl: item.img
+        });
+      }
+      renderBag();
+      triggerCelebrationBurst();
+      showToast(`${item.sku} added to bag`);
+    }
+
+    function addCustomizedItemToBag() {
+      if (!modalItem) return;
+      const size = document.getElementById('modal-size-select').value;
+      const finish = document.getElementById('modal-finish-select').value;
+      const note = document.getElementById('modal-custom-note').value.trim();
+      const editedImg = getEditedCanvasDataUrl();
+
+      bag.push({
+        lineId: 'LINE-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        sku: modalItem.sku,
+        title: modalItem.title,
+        categoryLabel: modalItem.categoryLabel,
+        price: modalItem.price,
+        qty: modalQty,
+        size,
+        finish,
+        note,
+        photoDataUrl: editedImg
+      });
+
+      renderBag();
+      closeProductModal();
+      triggerCelebrationBurst();
+      toggleBagDrawer(true);
+      showToast('Customized item added to bag');
+    }
+
+    function orderSingleItemWhatsApp() {
+      if (!modalItem) return;
+      const size = document.getElementById('modal-size-select').value;
+      const finish = document.getElementById('modal-finish-select').value;
+      const note = document.getElementById('modal-custom-note').value.trim();
+      const total = modalItem.price * modalQty;
+
+      const msg = [
+        `*FRAMES TODAY — Direct Order*`,
+        `Item: ${modalItem.title} (${modalItem.sku})`,
+        `Size: ${size}`,
+        `Finish: ${finish}`,
+        `Qty: ${modalQty}`,
+        `Total: ₹${total.toLocaleString()}`,
+        note ? `Note: ${note}` : '',
+        `Location: ${STORE.location}`
+      ].filter(Boolean).join('\n');
+
+      triggerCelebrationBurst();
+      window.open(`https://wa.me/${STORE.phoneDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleBagDrawer(open) {
+      const drawer = document.getElementById('bag-drawer');
+      if (open) {
+        renderBag();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function renderBag() {
+      const container = document.getElementById('bag-items-container');
+      const countEl = document.getElementById('header-bag-count');
+      const subtotalEl = document.getElementById('bag-subtotal');
+
+      const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = String(totalQty);
+      subtotalEl.textContent = `₹${subtotal.toLocaleString()}`;
+
+      if (!bag.length) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-2">
+            <i class="fa-solid fa-bag-shopping text-2xl text-gold/50"></i>
+            <div class="text-sm font-semibold text-parchment">Your bag is empty</div>
+            <p class="text-xs text-muted">Browse the 1,240+ catalog to add frames, acrylics, or gifts.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = bag.map((item) => `
+        <div class="bg-obsidian border border-gold/25 rounded-xl p-3 space-y-2.5">
+          <div class="flex gap-3">
+            <img
+              src="${item.photoDataUrl || item.img}"
+              onerror="this.src='https://placehold.co/120x90/15151B/F3D27A?text=FT';"
+              alt="${item.title}"
+              class="w-16 h-16 rounded-lg object-cover border border-gold/30 shrink-0"
+            >
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-bold text-parchment truncate">${item.title}</div>
+                <button type="button" onclick="removeBagItem('${item.lineId}')" class="text-muted hover:text-rose-400 text-xs cursor-pointer" title="Remove">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+              <div class="text-[11px] text-gold-light font-semibold mt-0.5">₹${(item.price * item.qty).toLocaleString()}</div>
+              <div class="text-[10px] text-muted mt-0.5">${item.size} • ${item.finish}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+            <input
+              type="text"
+              value="${escapeHtmlAttr(item.note || '')}"
+              onchange="updateBagItemNote('${item.lineId}', this.value)"
+              placeholder="Edit custom note..."
+              class="flex-1 bg-surface border border-white/10 focus:border-gold rounded-lg px-2.5 py-1.5 text-[11px] text-parchment placeholder:text-muted outline-none"
+            >
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeBagQty('${item.lineId}', -1)" class="w-6 h-6 rounded bg-surface border border-gold/30 text-gold-light text-xs font-bold cursor-pointer">-</button>
+              <span class="text-xs font-bold text-parchment w-4 text-center">${item.qty}</span>
+              <button type="button" onclick="changeBagQty('${item.lineId}', 1)" class="w-6 h-6 rounded bg-surface border border-gold/30 text-gold-light text-xs font-bold cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str).replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    }
+
+    function changeBagQty(lineId, delta) {
+      const target = bag.find((x) => x.lineId === lineId);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        bag = bag.filter((x) => x.lineId !== lineId);
+      }
+      renderBag();
+      if (customerOrder.items.length) {
+        customerOrder.items = bag.map((x) => ({ ...x }));
+        renderOrderModalItems();
+      }
+    }
+
+    function updateBagItemNote(lineId, noteVal) {
+      const target = bag.find((x) => x.lineId === lineId);
+      if (target) target.note = noteVal;
+    }
+
+    function removeBagItem(lineId) {
+      bag = bag.filter((x) => x.lineId !== lineId);
+      renderBag();
+      if (customerOrder.items.length) {
+        customerOrder.items = bag.map((x) => ({ ...x }));
+        renderOrderModalItems();
+      }
+    }
+
+    function confirmBagOrder() {
+      if (!bag.length) {
+        showToast('Add at least one item to confirm your order');
+        return;
+      }
+      customerOrder.items = bag.map((x) => ({ ...x }));
+      toggleBagDrawer(false);
+      openOrderModal();
+      triggerCelebrationBurst();
+    }
+
+    function openOrderModal() {
+      if (!customerOrder.items.length && bag.length) {
+        customerOrder.items = bag.map((x) => ({ ...x }));
+      }
+      document.getElementById('cust-name').value = customerOrder.name || '';
+      document.getElementById('cust-phone').value = customerOrder.phone || '';
+      document.getElementById('cust-address').value = customerOrder.address || '';
+      renderOrderModalItems();
+      updateOrderBadge();
+      document.getElementById('order-editor-modal').classList.remove('hidden');
+    }
+
+    function closeOrderModal() {
+      document.getElementById('order-editor-modal').classList.add('hidden');
+    }
+
+    function syncCustomerMeta() {
+      customerOrder.name = document.getElementById('cust-name').value.trim();
+      customerOrder.phone = document.getElementById('cust-phone').value.trim();
+      customerOrder.address = document.getElementById('cust-address').value.trim();
+    }
+
+    function renderOrderModalItems() {
+      const container = document.getElementById('order-line-items');
+      const totalEl = document.getElementById('order-modal-total');
+      const total = customerOrder.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      totalEl.textContent = `₹${total.toLocaleString()}`;
+      updateOrderBadge();
+
+      if (!customerOrder.items.length) {
+        container.innerHTML = `<div class="text-xs text-muted text-center py-6">No items in your order yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = customerOrder.items.map((item) => `
+        <div class="bg-obsidian border border-gold/25 rounded-xl p-3 space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-parchment">${item.title}</span>
+              <span class="text-[11px] text-gold-light ml-1.5">₹${(item.price * item.qty).toLocaleString()}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="editOrderItemQty('${item.lineId}', -1)" class="w-6 h-6 rounded bg-surface border border-gold/30 text-gold-light font-bold cursor-pointer">-</button>
+              <span class="font-bold text-parchment w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="editOrderItemQty('${item.lineId}', 1)" class="w-6 h-6 rounded bg-surface border border-gold/30 text-gold-light font-bold cursor-pointer">+</button>
+              <button type="button" onclick="removeOrderItem('${item.lineId}')" class="ml-1 text-muted hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input
+              type="text"
+              value="${escapeHtmlAttr(item.size || '')}"
+              onchange="editOrderItemField('${item.lineId}', 'size', this.value)"
+              placeholder="Size"
+              class="bg-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] text-parchment outline-none"
+            >
+            <input
+              type="text"
+              value="${escapeHtmlAttr(item.note || '')}"
+              onchange="editOrderItemField('${item.lineId}', 'note', this.value)"
+              placeholder="Edit note / engraving"
+              class="bg-surface border border-white/10 rounded-lg px-2.5 py-1.5 text-[11px] text-parchment outline-none"
+            >
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editOrderItemQty(lineId, delta) {
+      const target = customerOrder.items.find((x) => x.lineId === lineId);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        customerOrder.items = customerOrder.items.filter((x) => x.lineId !== lineId);
+      }
+      bag = customerOrder.items.map((x) => ({ ...x }));
+      renderBag();
+      renderOrderModalItems();
+    }
+
+    function removeOrderItem(lineId) {
+      customerOrder.items = customerOrder.items.filter((x) => x.lineId !== lineId);
+      bag = customerOrder.items.map((x) => ({ ...x }));
+      renderBag();
+      renderOrderModalItems();
+    }
+
+    function editOrderItemField(lineId, field, value) {
+      const target = customerOrder.items.find((x) => x.lineId === lineId);
+      if (!target) return;
+      target[field] = value;
+      bag = customerOrder.items.map((x) => ({ ...x }));
+      renderBag();
+    }
+
+    function updateOrderBadge() {
+      const badge = document.getElementById('header-order-badge');
+      const count = customerOrder.items.reduce((sum, x) => sum + x.qty, 0);
+      if (count > 0) {
+        badge.textContent = String(count);
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function saveOrderChangesNotice() {
+      syncCustomerMeta();
+      triggerCelebrationBurst();
+      showToast('Customer order edits saved');
+    }
+
+    function sendOrderViaWhatsApp() {
+      syncCustomerMeta();
+      if (!customerOrder.items.length) {
+        showToast('Your order has no items');
+        return;
+      }
+
+      const total = customerOrder.items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const lines = [
+        `*FRAMES TODAY — Confirmed Order*`,
+        customerOrder.name ? `Customer: ${customerOrder.name}` : '',
+        customerOrder.phone ? `Phone: ${customerOrder.phone}` : '',
+        customerOrder.address ? `Address/Note: ${customerOrder.address}` : '',
+        `--- Items ---`,
+        ...customerOrder.items.map((it, idx) =>
+          `${idx + 1}. ${it.title} (${it.sku}) x${it.qty} — ₹${(it.price * it.qty).toLocaleString()} [${it.size}, ${it.finish}]${it.note ? ` | Note: ${it.note}` : ''}`
+        ),
+        `----------------`,
+        `*Grand Total: ₹${total.toLocaleString()}*`,
+        `Showroom: ${STORE.location}`
+      ].filter(Boolean);
+
+      triggerCelebrationBurst();
+      window.open(`https://wa.me/${STORE.phoneDigits}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // =========================================================================
+    // 8. LEAFLET INTERACTIVE MAP FOR NATHAKADAIYUR
+    // =========================================================================
+    function initLeafletMap() {
+      try {
+        if (typeof L === 'undefined') {
+          document.getElementById('fallback-map').classList.remove('hidden');
+          return;
+        }
+        const map = L.map('nathakadaiyur-map', { scrollWheelZoom: false }).setView(STORE.coords, 14);
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; OpenStreetMap &copy; CARTO',
+          maxZoom: 19
+        }).addTo(map);
+
+        L.circleMarker(STORE.coords, {
+          radius: 9,
+          fillColor: '#F3D27A',
+          color: '#070709',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.95
+        }).addTo(map)
+          .bindPopup('<b>FRAMES TODAY</b><br>Muthur Road / Erode Main Rd, Nathakadaiyur')
+          .openPopup();
+      } catch (err) {
+        document.getElementById('fallback-map').classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 9. LIGHT GOLDEN-WHITE SNOW, GOLD MOUSE TRAIL & ORDER CELEBRATION BURST
+    // =========================================================================
+    function toggleSnowEffect() {
+      snowEnabled = !snowEnabled;
+      const label = document.getElementById('snow-label');
+      if (label) label.textContent = snowEnabled ? 'Snow On' : 'Snow Off';
+      showToast(snowEnabled ? 'Golden-white snow enabled' : 'Golden-white snow paused');
+    }
+
+    function triggerCelebrationBurst() {
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.42;
+      const palette = ['#F3D27A', '#D4AF37', '#FFF6D6', '#E8CFA0'];
+      for (let i = 0; i < 42; i++) {
+        const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.25;
+        const speed = 2.5 + Math.random() * 6.5;
+        confettiParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 4 + Math.random() * 4,
+          color: palette[i % palette.length],
+          alpha: 1
+        });
+      }
+    }
+
+    function initAmbientEffectsCanvas() {
+      const canvas = document.getElementById('ambient-effects-canvas');
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      // Light golden-white snow particles
+      const flakes = Array.from({ length: 58 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.0 + Math.random() * 2.0,
+        vy: 0.4 + Math.random() * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.02
+      }));
+
+      // Gold & champagne mouse trail
+      const trail = [];
+      function addTrail(x, y) {
+        trail.push({
+          x,
+          y,
+          r: 2.0 + Math.random() * 2.0,
+          alpha: 0.88,
+          isChampagne: Math.random() > 0.5
+        });
+        if (trail.length > 32) trail.shift();
+      }
+
+      window.addEventListener('mousemove', (e) => addTrail(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+          addTrail(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // 1. Light golden-white snowfall
+        if (snowEnabled) {
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.y += f.vy;
+            f.phase += f.speed;
+            f.x += Math.sin(f.phase) * 0.42;
+
+            if (f.y > canvas.height) {
+              f.y = -4;
+              f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width) f.x = 0;
+            if (f.x < 0) f.x = canvas.width;
+
+            ctx.fillStyle = 'rgba(255, 246, 214, 0.58)';
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // 2. Gold & champagne mouse trail
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const p = trail[i];
+          p.alpha -= 0.025;
+          if (p.alpha <= 0) {
+            trail.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = p.isChampagne
+            ? `rgba(232, 207, 160, ${p.alpha})`
+            : `rgba(243, 210, 122, ${p.alpha})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 3. Order celebration confetti burst
+        for (let i = confettiParticles.length - 1; i >= 0; i--) {
+          const c = confettiParticles[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.14;
+          c.alpha -= 0.015;
+          if (c.alpha <= 0) {
+            confettiParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, c.alpha);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(c.x, c.y, c.size, c.size);
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+  </script>
+</body>
+</html>
