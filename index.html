@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="description" content="ZOOMSANTHOSH by Santhosh Kumar — motion graphics, 3D visuals, video editing, website and custom software development, broadcast graphics and PC solutions."/>
+<meta name="theme-color" content="#080d1a"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="ZOOMSANTHOSH | Creative & Technology Solutions"/>
+<meta property="og:description" content="Motion graphics, 3D, web and software development, broadcast and custom PC solutions."/>
+<meta property="og:url" content="https://zoomsanthosh.in/"/>
+<link rel="canonical" href="https://zoomsanthosh.in/"/>
+<title>zoomsanthosh | Motion Graphics, 3D VFX, Web/Software &amp; System Builder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#05070c',
+                        royalDark: '#0b0f19',
+                        royalCard: '#121826',
+                        goldAccent: '#ffd700',
+                        cyanAccent: '#00f3ff',
+                        purpleAccent: '#b026ff',
+                        emeraldAccent: '#00ff88',
+                        redAccent: '#ff5500',
+                        roseAccent: '#ff2e93'
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        html { min-height: 100%; background: #05070c; }
+        body {
+            min-height: 100vh;
+            background-color: #05070c;
+            background-image:
+              radial-gradient(ellipse at 12% 18%, rgba(0, 243, 255, .10), transparent 34%),
+              radial-gradient(ellipse at 88% 38%, rgba(255, 215, 0, .09), transparent 31%),
+              radial-gradient(ellipse at 48% 92%, rgba(91, 55, 190, .13), transparent 38%),
+              linear-gradient(180deg, #080d1a 0%, #05070c 52%, #090d19 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            user-select: text;
+        }
+
+        .glass-panel {
+            background: rgba(18, 24, 38, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        .glass-panel:hover {
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .pkg-gold { border-color: rgba(255, 215, 0, 0.45); }
+        .pkg-gold:hover { border-color: #ffd700; box-shadow: 0 0 28px rgba(255, 215, 0, 0.28); }
+
+        .pkg-cyan { border-color: rgba(0, 243, 255, 0.45); }
+        .pkg-cyan:hover { border-color: #00f3ff; box-shadow: 0 0 28px rgba(0, 243, 255, 0.28); }
+
+        .pkg-purple { border-color: rgba(176, 38, 255, 0.45); }
+        .pkg-purple:hover { border-color: #b026ff; box-shadow: 0 0 28px rgba(176, 38, 255, 0.28); }
+
+        .pkg-emerald { border-color: rgba(0, 255, 136, 0.45); }
+        .pkg-emerald:hover { border-color: #00ff88; box-shadow: 0 0 28px rgba(0, 255, 136, 0.28); }
+
+        .pkg-red { border-color: rgba(255, 85, 0, 0.45); }
+        .pkg-red:hover { border-color: #ff5500; box-shadow: 0 0 28px rgba(255, 85, 0, 0.28); }
+
+        .pkg-rose { border-color: rgba(255, 46, 147, 0.45); }
+        .pkg-rose:hover { border-color: #ff2e93; box-shadow: 0 0 28px rgba(255, 46, 147, 0.28); }
+
+        .gold-text {
+            background: linear-gradient(135deg, #fff3a8 0%, #ffd700 50%, #b8860b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+            color: #05070c;
+            font-weight: 700;
+            transition: transform 0.16s ease, box-shadow 0.25s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.35);
+        }
+
+        .gold-btn:hover {
+            box-shadow: 0 0 32px rgba(255, 215, 0, 0.8);
+        }
+
+        a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+        button, a { touch-action: manipulation; }
+        input, select, textarea { user-select: text; }
+        img, canvas, video { max-width: 100%; }
+        :focus-visible { outline: 2px solid #00f3ff; outline-offset: 3px; }
+        @media (max-width: 640px) {
+          #custom-cursor, #custom-cursor-dot, #cursor-spotlight { display:none !important; }
+          #site-intro { padding: 20px; }
+          .glass-panel { backdrop-filter: blur(10px); }
+          #chatbot-container { right: 12px !important; bottom: 12px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+        #custom-cursor {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            border: 2px solid #ffd700;
+            border-radius: 50%;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+        }
+
+        #custom-cursor.cursor-hover {
+            width: 46px;
+            height: 46px;
+            border-color: #00f3ff;
+            background: rgba(0, 243, 255, 0.08);
+            box-shadow: 0 0 26px rgba(0, 243, 255, 0.65);
+        }
+
+        #custom-cursor-dot {
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #ffd700;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 12px #ffd700, 0 0 20px #00f3ff;
+        }
+
+        #cursor-spotlight {
+            pointer-events: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            background:
+                radial-gradient(480px circle at var(--mx, 50%) var(--my, 20%), rgba(255, 215, 0, 0.11), transparent 68%),
+                radial-gradient(240px circle at var(--mx, 50%) var(--my, 20%), rgba(0, 243, 255, 0.07), transparent 60%);
+        }
+
+        .cursor-particle {
+            pointer-events: none;
+            position: fixed;
+            border-radius: 50%;
+            z-index: 9998;
+            animation: particleFade 0.65s ease-out forwards;
+        }
+
+        @keyframes particleFade {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.95; }
+            100% { transform: translate(var(--dx, 0px), var(--dy, -18px)) scale(0.05); opacity: 0; }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 14px rgba(255, 215, 0, 0.28), inset 0 0 10px rgba(255, 215, 0, 0.14); }
+            50% { box-shadow: 0 0 30px rgba(0, 243, 255, 0.38), inset 0 0 16px rgba(255, 215, 0, 0.24); }
+        }
+
+        .glow-ribbon {
+            animation: pulseGlow 3s infinite ease-in-out;
+        }
+
+        #snow-canvas, #fx-sparkle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: block;
+        }
+        #snow-canvas { z-index: 0; opacity: .78; }
+        #fx-sparkle-canvas { z-index: 1; opacity: .72; }
+        /* Keep the restored animated background behind all page content. */
+        body > :not(canvas):not(#site-intro) { position: relative; z-index: 2; }
+        #site-intro { z-index: 20000; }
+        #chatbot-container { z-index: 10000 !important; }
+
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #05070c; }
+        ::-webkit-scrollbar-thumb { background: #ffd700; border-radius: 4px; }
+
+        #site-intro {
+            position: fixed; inset: 0; z-index: 20000; display: grid; place-items: center;
+            background: radial-gradient(circle at 50% 45%, #172033 0%, #05070c 62%);
+            transition: opacity .85s ease, visibility .85s ease;
+        }
+        #site-intro.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .intro-brand {
+            font-family: 'Cinzel', serif; font-weight: 900; letter-spacing: .12em;
+            background: linear-gradient(120deg,#fff4b0,#ffd700,#a87508,#fff0a0);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            text-shadow: 0 0 28px rgba(255,215,0,.22);
+            animation: introReveal 1.2s cubic-bezier(.2,.8,.2,1) both, introFloat 2.2s ease-in-out 1.2s infinite;
+        }
+        .intro-line { height: 2px; width: min(68vw,360px); margin: 18px auto 0; background: linear-gradient(90deg,transparent,#00f3ff,#ffd700,transparent); transform-origin: center; animation: introLine 1.4s ease both; }
+        .intro-demo { color:#00f3ff; font-size:11px; letter-spacing:.55em; margin-top:14px; animation: introFade 1.2s .45s both; }
+        @keyframes introReveal { from {opacity:0; transform:translateY(24px) scale(.86); filter:blur(12px)} to {opacity:1; transform:translateY(0) scale(1); filter:blur(0)} }
+        @keyframes introFloat { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-5px) } }
+        @keyframes introLine { from {transform:scaleX(0);opacity:0} to {transform:scaleX(1);opacity:1} }
+        @keyframes introFade { from {opacity:0} to {opacity:1} }
+        @media (prefers-reduced-motion: reduce) { #site-intro, .intro-brand, .intro-line, .intro-demo { animation:none !important; transition:none !important; } }
+    
+        .hero-motion-title { display:inline-block; font-family:Georgia,serif; font-weight:1000; letter-spacing:.025em; text-shadow:0 0 24px rgba(255,215,0,.25); animation:heroTextIn 1.1s cubic-bezier(.2,.8,.2,1) both, heroGlow 3.2s ease-in-out 1.1s infinite; }
+        .hero-software-title { display:inline-block; animation:heroTextIn 1.25s .18s both; }
+        @keyframes heroTextIn { from {opacity:0;transform:translateY(24px) scale(.94);filter:blur(8px)} to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)} }
+        @keyframes heroGlow { 0%,100% { text-shadow:0 0 12px rgba(255,215,0,.15) } 50% { text-shadow:0 0 28px rgba(255,215,0,.55),0 0 48px rgba(0,243,255,.15) } }
+        @media (prefers-reduced-motion: reduce) { .hero-motion-title,.hero-software-title {animation:none!important} }
+    
+/* SANthosh AI / premium motion layer */
+:root { --dynamic-glow:#d7b45a; --dynamic-glow-rgb:215,180,90; }
+body { background-color:#080d1a; }
+body::before {
+  content:""; position:fixed; inset:-25%; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(var(--dynamic-glow-rgb),.13), transparent 38%),
+    radial-gradient(ellipse at 88% 78%, rgba(42,120,190,.11), transparent 40%);
+  animation:ambientDrift 16s ease-in-out infinite alternate;
+}
+@keyframes ambientDrift { from { transform:translate3d(-1.5%,0,0) scale(1); } to { transform:translate3d(1.5%,1%,0) scale(1.08); } }
+.santhosh-ai-launch { animation:botBob 2.8s ease-in-out infinite, botGlow 3.5s ease-in-out infinite; transform-origin:50% 80%; }
+.santhosh-ai-launch:hover { animation:botPop .55s ease-out; }
+@keyframes botBob { 0%,100%{transform:translateY(0) rotate(0)} 45%{transform:translateY(-7px) rotate(-3deg)} 70%{transform:translateY(1px) rotate(2deg)} }
+@keyframes botPop { 0%{transform:scale(.7) translateY(16px)} 65%{transform:scale(1.13) translateY(-7px)} 100%{transform:scale(1) translateY(0)} }
+@keyframes botGlow { 0%,100%{box-shadow:0 0 12px rgba(255,210,90,.24),0 0 28px rgba(255,210,90,.1)} 50%{box-shadow:0 0 22px rgba(0,220,255,.4),0 0 42px rgba(160,80,255,.18)} }
+#chat-window { transform-origin:bottom right; }
+#chat-window:not(.hidden) { animation:chatSpring .42s cubic-bezier(.2,.9,.25,1.25) both; }
+@keyframes chatSpring { from{opacity:0;transform:translateY(24px) scale(.86)} to{opacity:1;transform:translateY(0) scale(1)} }
+.software-ticker-wrap { position:relative; overflow:hidden; padding:18px 0 20px; margin:22px 0 0; border-top:1px solid rgba(255,255,255,.1); border-bottom:1px solid rgba(255,255,255,.1); background:linear-gradient(90deg,rgba(6,11,24,.96),rgba(20,25,48,.92),rgba(6,11,24,.96)); }
+.ticker-heading { text-align:center; font-size:10px; letter-spacing:.24em; font-weight:900; color:#d8c58d; margin-bottom:13px; }
+.ticker-live-dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:#44e6a1;box-shadow:0 0 12px #44e6a1;margin-right:8px;animation:livePulse 1.4s infinite; }
+@keyframes livePulse { 50%{opacity:.35;transform:scale(.7)} }
+.software-ticker { overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
+.software-ticker-track { display:flex;width:max-content;animation:softwareRun 38s linear infinite; }
+.software-ticker-wrap:hover .software-ticker-track { animation-play-state:paused; }
+.software-ticker-group { display:flex;align-items:center;gap:14px;padding-right:14px; }
+.software-ticker-group span { display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:10px 17px;border:1px solid rgba(255,255,255,.13);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));color:#f1f4fb;font-size:11px;font-weight:800;letter-spacing:.07em;box-shadow:inset 0 1px rgba(255,255,255,.08),0 5px 18px rgba(0,0,0,.18); }
+@keyframes softwareRun { to { transform:translateX(-50%); } }
+@media(max-width:640px) { .software-ticker-group span{font-size:10px;padding:9px 13px}.software-ticker-track{animation-duration:30s} #chat-window{width:min(92vw,385px);right:0;max-height:min(76vh,560px)} }
+@media(prefers-reduced-motion:reduce) { .santhosh-ai-launch,#chat-window:not(.hidden),.software-ticker-track,body::before{animation:none!important} }
+
+
+
+        /* Network speed and streaming capability panel */
+        .net-panel { background: linear-gradient(135deg, rgba(10,18,32,.94), rgba(17,25,42,.90)); border: 1px solid rgba(0,243,255,.24); box-shadow: 0 14px 36px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.04); }
+        .net-stat { background: rgba(3,8,18,.72); border: 1px solid rgba(255,255,255,.09); border-radius: 13px; padding: 11px 12px; min-width: 0; }
+        .quality-pill { border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.035); border-radius: 10px; padding: 8px 10px; }
+        .quality-pill.good { border-color: rgba(0,255,136,.48); background: rgba(0,255,136,.08); }
+        .quality-pill.low { border-color: rgba(255,180,60,.42); background: rgba(255,180,60,.07); }
+        #speed-test-btn:disabled { opacity: .65; cursor: wait; }
+
+.rainbow-btn{color:#06101c;background:linear-gradient(100deg,#ff426d,#ffb347,#f4ed55,#43ed9a,#28dfff,#7b75ff,#e05bff);background-size:250% 100%;animation:rainbowFlow 5s linear infinite;box-shadow:0 0 22px #36d9ff33}@keyframes rainbowFlow{to{background-position:250% 0}}.speed-gauge{max-width:390px;position:relative}.speed-gauge svg{width:100%;display:block;overflow:visible}#speed-needle{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.net-panel{background:linear-gradient(135deg,#101827f5,#080d19f5);border:1px solid #36d9ff55;box-shadow:0 15px 50px #0008}
+body.bg-theme-royal{background-color:#080d18!important}body.bg-theme-ocean{background-image:radial-gradient(ellipse at 15% 10%,#064e6e99,transparent 45%),linear-gradient(135deg,#061526,#081a2c 55%,#10102b)!important}body.bg-theme-aurora{background-image:radial-gradient(ellipse at 20% 20%,#087e7290,transparent 45%),radial-gradient(ellipse at 80% 70%,#6537a080,transparent 42%),linear-gradient(135deg,#071a20,#10122b)!important}body.bg-theme-carbon{background-image:linear-gradient(135deg,#080808,#20242b 50%,#080808)!important}body.bg-theme-sunset{background-image:radial-gradient(ellipse at 80% 10%,#a13d4a77,transparent 45%),linear-gradient(135deg,#1a1021,#2b1723 55%,#111827)!important}#background-theme-control{position:fixed;left:12px;bottom:14px;z-index:80;background:#07111eea;border:1px solid #ffffff30;border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px #0008}#background-theme-control select{background:#111c2c;color:#fff;border:1px solid #ffffff35;border-radius:8px;padding:7px;font-size:11px}
+
+.speedtest-shell{background:radial-gradient(ellipse at 50% 0%,#101c32 0%,#080b13 48%,#05070c 100%);border:1px solid #1c344b;box-shadow:0 22px 70px #000a,0 0 32px #00d9ff12}
+.speedtest-wifi{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;color:#00e5ff;background:#00d9ff12;border:1px solid #00d9ff55;font-size:19px}
+.speedtest-start{color:#04111c;background:linear-gradient(105deg,#00eaff,#168bff);box-shadow:0 0 25px #00cfff38;transition:transform .2s,filter .2s}
+.speedtest-start:hover{transform:translateY(-1px);filter:brightness(1.12)}.speedtest-start:disabled{opacity:.65;cursor:wait;transform:none}
+.speedtest-metric{position:relative;overflow:hidden;min-height:102px;padding:17px 18px;border-radius:18px;background:linear-gradient(120deg,#0b1c29,#08111d);border:1px solid #00d9ff66}
+.upload-metric{background:linear-gradient(120deg,#17132c,#0c1020);border-color:#8062ff77}
+.metric-icon,.mini-metric-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#00e5ff;border:2px solid #00d9ff;background:#00d9ff12;font-size:17px}
+.upload-metric .metric-icon{color:#a88aff;border-color:#8665ff;background:#8665ff12}
+.metric-wave{position:absolute;right:0;bottom:0;width:34%;height:40%;opacity:.18;background:linear-gradient(150deg,transparent 15%,#00e5ff 16%,transparent 18%,transparent 30%,#00e5ff 31%,transparent 33%,transparent 48%,#00e5ff 49%,transparent 51%);clip-path:polygon(0 75%,15% 60%,28% 72%,42% 28%,55% 48%,70% 12%,85% 35%,100% 0,100% 100%,0 100%)}
+.upload-metric .metric-wave{background:linear-gradient(150deg,transparent 15%,#a88aff 16%,transparent 18%,transparent 30%,#a88aff 31%,transparent 33%,transparent 48%,#a88aff 49%,transparent 51%)}
+.mini-metric-icon{width:36px;height:36px;font-size:14px}.mini-metric-icon.violet{color:#9e8aff;border-color:#8065ff;background:#8065ff12}
+.speedtest-gauge-wrap{padding:6px 0 2px;background:radial-gradient(ellipse at 50% 75%,#0b2a43 0%,transparent 55%)}
+.speed-gauge{max-width:390px;position:relative}.speed-gauge svg{width:100%;display:block;overflow:visible}#speed-needle{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.speedtest-info{border:1px solid #23445d;border-radius:16px;background:#080e18;padding:13px}
+.speedtest-info>div{display:flex;align-items:center;gap:12px;padding:5px 10px}.speedtest-info>div+div{border-left:1px solid #ffffff18}
+.speedtest-info i{font-size:20px;color:#00dfff}.speedtest-info span{display:flex;flex-direction:column;min-width:0}.speedtest-info small{font-size:9px;color:#8291a7;text-transform:uppercase;letter-spacing:.12em}.speedtest-info b{font-size:12px;color:#e8f4ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:640px){.speedtest-info>div+div{border-left:0;border-top:1px solid #ffffff18;padding-top:12px}.speedtest-shell{padding:14px}}
+
+</style>
+<link rel="stylesheet" href="assets/background-chat.css"/>
+
+<style>
+@keyframes zsRain{to{background-position:200% 0}}
+.gold-btn,.gold-text,header::after{background-image:linear-gradient(90deg,#ff3d6e,#ffb02e,#f5ef4e,#3ee58f,#25d7ff,#a98bff,#ff3d6e)!important;background-size:200% 100%!important;animation:zsRain 6s linear infinite!important}
+.gold-text{-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px}
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+@media(prefers-reduced-motion:reduce){.gold-btn,.gold-text,header::after,.ost{animation:none!important}}
+</style>
+<style>#custom-cursor,#custom-cursor-dot,#cursor-spotlight{display:none!important}body,a,button{cursor:auto!important}a,button{cursor:pointer!important}</style>
+<style>
+.lm-wide{max-width:1560px}
+.lm3{display:grid;gap:14px;align-items:start}
+@media(min-width:1100px){.lm3{grid-template-columns:1fr 1.25fr 1fr;grid-template-areas:"bg main des"}.lm-bgs{grid-area:bg}.lm-main{grid-area:main}.lm-des{grid-area:des}}
+@media(max-width:1099px){.lm-main{order:-1}}
+.zs-drop,#br-drop{border:2px dashed #7a6bff;border-radius:16px;padding:22px;text-align:center;font-size:18px;color:#fff;cursor:pointer}
+.zs-drop small,#br-drop small{font-size:12px;color:#aab1c6}
+header{background:#070a14!important}
+header nav a,header nav button,header nav+*{white-space:nowrap}
+header nav{gap:22px;margin:0 20px}header nav>*{margin:0!important}
+@media(min-width:640px){header a[href="#"]{flex-shrink:0}header a[href="#"] span{white-space:nowrap}}
+@media(max-width:639px){header a[href="#"]{min-width:0;margin-right:8px}#mobile-toggle{flex-shrink:0}}
+@media(min-width:1024px){header>div>div{max-width:1400px!important}}
+@media(min-width:1024px) and (max-width:1279px){header nav{display:none!important}#mobile-toggle{display:block!important;margin-left:auto;margin-right:12px}#mobile-menu:not(.hidden){display:flex!important}}
+</style>
+</head>
+<body class="font-sans antialiased leading-relaxed bg-theme-royal"><div id="background-theme-control"><label for="bg-theme-select" class="text-[10px] text-cyan-200 mr-1">BACKGROUND</label><select id="bg-theme-select" onchange="setBackgroundTheme(this.value)"><option value="royal">Royal Dark</option><option value="ocean">Deep Ocean</option><option value="aurora">Aurora RGB</option><option value="carbon">Carbon Black</option><option value="sunset">Midnight Sunset</option></select></div>
+<div aria-label="ZOOMSANTHOSH website intro" id="site-intro">
+<div class="text-center px-5">
+<div class="intro-brand text-3xl sm:text-5xl">ZOOMSANTHOSH</div>
+<div class="intro-line"></div>
+<div class="intro-demo">WELCOME TO ZOOMSANTHOSH</div><div class="intro-welcome-line">Creative Ideas • Powerful Visuals • Smart Software</div>
+</div>
+</div>
+<canvas id="snow-canvas"></canvas>
+<canvas id="fx-sparkle-canvas"></canvas>
+<div class="hidden sm:block" id="cursor-spotlight"></div>
+<div class="hidden sm:block" id="custom-cursor"></div>
+<div class="hidden sm:block" id="custom-cursor-dot"></div>
+<div class="hidden fixed top-24 right-4 z-[100] glass-panel border-goldAccent px-4 py-3 rounded-2xl text-xs font-semibold text-white shadow-2xl max-w-sm" id="toast-box">
+<div class="flex items-center gap-2.5">
+<i class="fa-solid fa-circle-check text-emeraldAccent text-base"></i>
+<span id="toast-message">Action completed!</span>
+</div>
+</div>
+<div class="relative z-10 flex flex-col min-h-screen">
+<header class="sticky top-0 z-50 backdrop-blur-xl bg-obsidian/90 border-b border-white/10">
+<div class="bg-royalDark/95 border-b border-white/5 py-1.5 px-4 text-[11px] font-medium text-gray-300">
+<div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+<div class="flex items-center gap-3 sm:gap-4">
+<span><i class="fa-solid fa-location-dot text-goldAccent mr-1"></i> India &amp; Global Remote</span>
+<a class="hover:text-goldAccent transition-colors truncate" href="mailto:zoomsanthosh@gmail.com">
+<i class="fa-solid fa-envelope text-cyanAccent mr-1"></i> zoomsanthosh@gmail.com
+                        </a>
+</div>
+<div class="flex items-center gap-3 sm:gap-4">
+<a class="hover:text-goldAccent transition-colors" href="tel:8925677583">
+<i class="fa-solid fa-phone text-emeraldAccent mr-1"></i> +91 89256 77583
+                        </a>
+<a class="hover:text-goldAccent transition-colors" href="tel:9566863420">
+<i class="fa-solid fa-phone text-cyanAccent mr-1"></i> +91 95668 63420
+                        </a>
+<a class="text-emeraldAccent hover:text-white font-semibold transition-colors" href="https://wa.me/918925677583" rel="noopener" target="_blank">
+<i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+                        </a>
+</div>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 py-2 flex items-center justify-between">
+<a class="flex items-center gap-3 group magnetic-el" href="#">
+<div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-goldAccent via-amber-400 to-yellow-600 flex items-center justify-center text-black font-cinzel font-black text-2xl shadow-lg shadow-goldAccent/25 group-hover:rotate-6 transition-transform">
+                        Z
+                    </div>
+<div>
+<span class="font-cinzel text-lg sm:text-2xl font-extrabold tracking-wider gold-text block leading-tight">
+                            ZOOMSANTHOSH
+                        </span>
+<span class="text-[10px] text-gray-400 uppercase tracking-widest block font-semibold">
+                            Santhosh Kumar • Motion, 3D, Web &amp; Systems
+                        </span>
+</div>
+</a>
+<nav class="hidden lg:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
+<a class="hover:text-goldAccent transition-colors" href="#services-roles">Roles</a>
+<a class="hover:text-goldAccent transition-colors" href="#packages">Packages</a>
+<a class="hover:text-goldAccent transition-colors" href="#quote-calculator">Price Editor</a>
+<a class="hover:text-goldAccent transition-colors" href="#interactive-preview">Logo Video Maker</a>
+<a class="hover:text-goldAccent transition-colors" href="#contact">Contact</a>
+
+</nav>
+<div class="hidden sm:flex items-center gap-3">
+<a class="gold-btn magnetic-el px-4 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2" href="#quote-calculator">
+<i class="fa-solid fa-sliders"></i> Edit &amp; Send Quote
+                    </a>
+</div>
+<button aria-label="Toggle Menu" class="lg:hidden text-goldAccent text-2xl p-2 focus:outline-none" id="mobile-toggle">
+<i class="fa-solid fa-bars"></i>
+</button>
+</div>
+<div class="hidden lg:hidden bg-royalDark border-b border-white/10 px-6 py-4 flex flex-col gap-3 text-sm font-semibold" id="mobile-menu">
+<a class="mobile-link text-gray-300 hover:text-goldAccent" href="#services-roles">Roles &amp; Expertise</a>
+<a class="mobile-link text-gray-300 hover:text-goldAccent" href="#packages">Packages &amp; Pricing</a>
+<a class="mobile-link text-gray-300 hover:text-goldAccent" href="#quote-calculator">Editable Price Quote</a>
+<a class="mobile-link text-gray-300 hover:text-goldAccent" href="#interactive-preview">Logo Video Maker</a>
+<a class="mobile-link text-gray-300 hover:text-goldAccent" href="#contact">Contact &amp; Email</a>
+
+<a class="gold-btn px-4 py-2.5 rounded-xl text-center text-xs mt-1" href="https://wa.me/918925677583" rel="noopener" target="_blank">
+<i class="fa-brands fa-whatsapp text-sm mr-1"></i> WhatsApp 8925677583
+                </a>
+</div>
+</header>
+
+<section class="relative pt-10 pb-6 sm:pt-14 sm:pb-8 px-4 sm:px-6 lg:px-8 overflow-hidden">
+<div class="absolute top-10 left-1/2 -translate-x-1/2 w-[650px] h-[650px] bg-goldAccent/10 rounded-full blur-[160px] pointer-events-none"></div>
+<div class="max-w-7xl mx-auto text-center relative z-10">
+<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border-goldAccent/40 text-goldAccent text-[11px] uppercase font-bold tracking-widest mb-5">
+<i class="fa-solid fa-crown"></i> zoomsanthosh • Royal Dark Creative &amp; Tech Platform
+                </div>
+<h1 class="font-cinzel text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-4">
+                    <span class="hero-motion-title">MOTION GRAPHICS &amp; 3D VFX</span><span class="gold-text hero-software-title"> SOFTWARE DEVELOPER, WEB &amp; SYSTEMS</span>
+</h1>
+<p class="text-gray-300 text-xs sm:text-base max-w-4xl mx-auto font-light leading-relaxed mb-6">
+                    Motion Graphics Designer • Video Editor • Software Developer • Web Designer • Software Development Solutions • Sales &amp; Service • System Builder &amp; Gaming System Builder • TV Channel Ident Creator • MNC Company Logo Intro &amp; Opener • Corporate Promo • Luxury Project Maker • Logo Reveal • Podcast &amp; Sports Broadcast Lower Thirds Designer • 2D &amp; 3D Designer • Title Motion Graphics Designer • Business Developer
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
+<a class="gold-btn magnetic-el px-7 py-3.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 w-full sm:w-auto" href="#packages">
+<i class="fa-solid fa-layer-group"></i> View Packages &amp; Edit Prices
+                    </a>
+<a class="glass-panel magnetic-el px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold text-white hover:text-goldAccent border-white/20 flex items-center justify-center gap-2 w-full sm:w-auto" href="https://wa.me/918925677583" rel="noopener" target="_blank">
+<i class="fa-brands fa-whatsapp text-emeraldAccent text-lg"></i> WhatsApp: 8925677583
+                    </a>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+<div class="p-3.5 sm:p-4 glass-panel rounded-2xl">
+<div class="font-cinzel text-xl sm:text-2xl font-extrabold gold-text">Creative</div>
+<div class="text-[10px] sm:text-xs text-gray-400 uppercase font-semibold mt-0.5">Motion &amp; 3D Services</div>
+</div>
+<div class="p-3.5 sm:p-4 glass-panel rounded-2xl">
+<div class="font-cinzel text-xl sm:text-2xl font-extrabold text-cyanAccent">Custom</div>
+<div class="text-[10px] sm:text-xs text-gray-400 uppercase font-semibold mt-0.5">Project Solutions</div>
+</div>
+<div class="p-3.5 sm:p-4 glass-panel rounded-2xl">
+<div class="font-cinzel text-2xl sm:text-3xl font-extrabold text-purpleAccent">Web &amp; App</div>
+<div class="text-[10px] sm:text-xs text-gray-400 uppercase font-semibold mt-0.5">Software &amp; Business Dev</div>
+</div>
+<div class="p-3.5 sm:p-4 glass-panel rounded-2xl">
+<div class="font-cinzel text-2xl sm:text-3xl font-extrabold text-emeraldAccent">PC &amp; Rig</div>
+<div class="text-[10px] sm:text-xs text-gray-400 uppercase font-semibold mt-0.5">Gaming, Sales &amp; Service</div>
+</div>
+</div>
+</div>
+</section>
+<section class="px-4 sm:px-6 lg:px-8 py-3 max-w-7xl mx-auto w-full relative z-20">
+<div class="glow-ribbon glass-panel border-goldAccent/50 rounded-2xl px-4 py-2.5 mb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+<div class="flex items-center justify-center sm:justify-start gap-2 text-xs font-bold text-goldAccent">
+<span class="w-2.5 h-2.5 rounded-full bg-emeraldAccent animate-ping"></span>
+<span>CREATIVE &amp; TECHNOLOGY ENQUIRIES</span>
+</div>
+<div class="text-xs text-gray-200 font-medium transition-opacity duration-300" id="animated-ribbon-text">
+                    ⚡ TV Idents, Logo Reveals, Custom PCs &amp; Broadcast Workflow Consultation
+                </div>
+<a class="text-[11px] font-extrabold text-cyanAccent hover:underline shrink-0" href="#quote-calculator">
+                    Customize Price →
+                </a>
+</div>
+</section>
+<section class="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full" id="services-roles">
+<div class="text-center mb-8">
+<span class="text-goldAccent text-xs uppercase font-extrabold tracking-widest">All-In-One Creative &amp; Technical Capabilities</span>
+<h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-white mt-1">Roles &amp; Specialized Solutions</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><div class="glass-panel p-4 rounded-2xl border-emeraldAccent/25">
+<h3 class="font-bold text-sm text-emeraldAccent mb-1"><i class="fa-solid fa-code mr-2"></i>Web, Software &amp; Business Development</h3>
+<p class="text-xs text-gray-300">Website design, custom web applications, business portals, ERP, CRM, HRMS, payroll, accounting, GST billing, inventory, POS, e-commerce, booking, education, healthcare, logistics, cloud, AI integrations, dashboards, and business automation.</p>
+</div>
+<div class="glass-panel p-4 rounded-2xl border-goldAccent/25">
+<h3 class="font-bold text-sm text-goldAccent mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Motion Graphics &amp; Video Editing</h3>
+<p class="text-xs text-gray-300">Motion Graphics Designer, Video Editor, Title Motion Graphics Designer, 2D &amp; 3D Designer, and Luxury Project Maker.</p>
+</div>
+<div class="glass-panel p-4 rounded-2xl border-cyanAccent/25">
+<h3 class="font-bold text-sm text-cyanAccent mb-1"><i class="fa-solid fa-tv mr-2"></i>Broadcast, TV Idents &amp; MNC Intros</h3>
+<p class="text-xs text-gray-300">TV Channel Ident Creator, MNC Company Logo Intro &amp; Opener, Corporate Promo, Logo Reveal, Podcast &amp; Sports Broadcast Lower Thirds.</p>
+</div>
+
+<div class="glass-panel p-4 rounded-2xl border-redAccent/25 sm:col-span-2 lg:col-span-3">
+<h3 class="font-bold text-sm text-redAccent mb-1"><i class="fa-solid fa-microchip mr-2"></i>Hardware Sales &amp; Service + System &amp; Gaming System Builder</h3>
+<p class="text-xs text-gray-300">Custom gaming systems, 4K/3D render workstations, hardware sales and service, Blackmagic Design PCIe capture-card consultation, and help setting up genuine software subscriptions.</p>
+</div>
+</div>
+</section>
+<section id="network-speed-panel" class="px-4 py-8 relative z-10" aria-label="Internet speed test">
+<style>
+.ost{max-width:640px;margin:auto;padding:3px;border-radius:24px;background:linear-gradient(90deg,#ff3d6e,#ffb02e,#f5ef4e,#3ee58f,#25d7ff,#7a6bff,#ff3d6e);background-size:200%;animation:zsRain 6s linear infinite;color:#fff;text-align:center}
+.ost-in{background:#0b0e1a;border-radius:21px;padding:20px 14px}
+@media(min-width:760px){.ost{max-width:980px}.ost-in{display:grid;grid-template-columns:1fr 1.25fr;column-gap:24px;align-items:center}.ost h2{grid-column:1/-1}.ost-left{grid-column:1}.ost-right{grid-column:2}}
+.ost h2{font-size:22px;font-weight:800;margin-bottom:12px}
+.ost small{color:#98a0b8;font-size:12px}
+.ost-ring{position:relative;width:min(290px,80vw);aspect-ratio:1;margin:auto}
+.ost-ring svg{width:100%;height:100%;transform:rotate(135deg)}
+.ost-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#speed-gauge-value{font-size:52px;font-weight:300;font-variant-numeric:tabular-nums}
+#speed-test-btn{margin-top:-18px;padding:14px 46px;border-radius:40px;border:0;background:#fff;color:#0b0e1a;font-weight:900;font-size:17px;position:relative;cursor:pointer}
+#speed-test-btn:disabled{opacity:.5}
+.ost-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.ost-cards>div{background:#151a2c;border-radius:14px;padding:10px 4px}
+.ost-cards b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.ost-net{font-size:13px;margin-top:12px;overflow-wrap:anywhere}
+</style>
+<div class="ost" id="ost"><div class="ost-in">
+ <h2>Internet Speed Test</h2>
+ <div class="ost-left"><div class="ost-ring">
+  <svg viewBox="0 0 200 200" aria-hidden="true">
+   <defs><linearGradient id="ostg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#25d7ff"/><stop offset=".5" stop-color="#7a6bff"/><stop offset="1" stop-color="#ff3d9a"/></linearGradient></defs>
+   <circle cx="100" cy="100" r="86" fill="none" stroke="#1d2238" stroke-width="14" stroke-linecap="round" pathLength="360" stroke-dasharray="270 360"/>
+   <circle id="ost-fill" cx="100" cy="100" r="86" fill="none" stroke="url(#ostg)" stroke-width="14" stroke-linecap="round" pathLength="360" stroke-dasharray="0.1 360"/>
+  </svg>
+  <div class="ost-mid"><span id="speed-gauge-value">0.00</span><small>Mbps</small></div>
+ </div>
+ <button id="speed-test-btn" type="button" onclick="runInternetSpeedTest()">START</button>
+ </div><div class="ost-right"><p id="speed-test-status" role="status" style="margin-top:10px"><small>Tap START to begin</small></p>
+ <div class="ost-cards">
+  <div><small>Download Mbps</small><b id="net-download" style="color:#25d7ff">—</b></div>
+  <div><small>Upload Mbps</small><b id="net-upload" style="color:#c07bff">—</b></div>
+  <div><small>Ping ms</small><b id="net-ping" style="color:#ffd166">—</b></div>
+ </div>
+ <p class="ost-net"><small>Ping while downloading <span id="ping-down">—</span> ms, uploading <span id="ping-up">—</span> ms</small></p>
+ <p class="ost-net"><span id="net-isp">Detecting…</span> <small id="net-ip"></small><br><small>Server: Cloudflare <span id="net-server"></span></small></p>
+ <p id="video-quality-summary" class="ost-net"></p>
+</div></div></div>
+</section>
+<section class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full" id="software-catalogue">
+<div class="glass-panel border-emeraldAccent/35 rounded-3xl p-6 sm:p-8">
+<div class="text-center mb-6">
+<span class="text-emeraldAccent text-xs uppercase font-extrabold tracking-widest">Custom Development Catalogue</span>
+<h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-white mt-1">All Types of Software Development</h2>
+<p class="text-gray-400 text-xs sm:text-sm mt-2">Customer-specific software solutions. Final modules, delivery schedule and quote depend on project requirements.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-emeraldAccent font-bold mb-2">Business &amp; Enterprise</h3><p class="text-gray-300">ERP, CRM, HRMS, payroll, accounting, GST billing, invoicing, inventory, procurement, warehouse, document management, project and workflow management, BI dashboards.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-cyanAccent font-bold mb-2">Retail &amp; Commerce</h3><p class="text-gray-300">POS, retail billing, supermarket, restaurant, hotel POS, e-commerce, marketplaces, order management, loyalty, multi-branch management.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-purpleAccent font-bold mb-2">Education &amp; Healthcare</h3><p class="text-gray-300">School, college, LMS, online exams, student information, library, hospital, clinic, pharmacy, diagnostic lab and patient administration systems.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-goldAccent font-bold mb-2">Industry &amp; Operations</h3><p class="text-gray-300">Manufacturing ERP, production, quality control, maintenance, fleet, transport, logistics, supply chain, vehicle service and asset management.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-roseAccent font-bold mb-2">Booking &amp; Services</h3><p class="text-gray-300">Hotel and travel booking, ticketing, appointment, event, real estate, property rental, courier, delivery and service-centre platforms.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-cyanAccent font-bold mb-2">Web &amp; Mobile</h3><p class="text-gray-300">Business websites, web applications, Android/iOS apps, cross-platform apps, customer/vendor portals, dashboards, SaaS and subscription platforms.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-purpleAccent font-bold mb-2">Technology &amp; Data</h3><p class="text-gray-300">Cloud applications, API integration, database systems, analytics, reporting, payment integration, automation and cybersecurity dashboards.</p></div>
+<div class="glass-panel rounded-2xl p-4"><h3 class="text-emeraldAccent font-bold mb-2">AI &amp; Specialized</h3><p class="text-gray-300">AI assistants, chatbots, document automation, fintech workflows, cybersecurity dashboards, media tools and custom desktop applications.</p></div>
+</div>
+<div class="mt-6 rounded-2xl border border-cyan-300/25 bg-slate-950/35 p-4 sm:p-5"><div class="text-center mb-4"><span class="text-cyan-200 text-[10px] font-extrabold tracking-widest uppercase">India market research • 2026 planning ranges</span><h3 class="text-xl sm:text-2xl font-black text-white mt-1">Indicative Software Budget Guide</h3><p class="text-[10px] text-slate-400 mt-1">Independent market estimates for planning — not fixed offers or guaranteed quotes.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs"><div class="net-stat"><b class="text-emerald-300">Business website</b><div class="text-white font-bold mt-1">₹15,000 – ₹1.5 lakh</div><p class="text-slate-400 text-[10px] mt-1">Pages, CMS, forms and SEO scope</p></div><div class="net-stat"><b class="text-cyan-300">Focused web tool</b><div class="text-white font-bold mt-1">₹75,000 – ₹2 lakh</div><p class="text-slate-400 text-[10px] mt-1">Single workflow / internal tool</p></div><div class="net-stat"><b class="text-purple-300">CRM / lead system</b><div class="text-white font-bold mt-1">₹1 – ₹3 lakh+</div><p class="text-slate-400 text-[10px] mt-1">Roles, reports and integrations</p></div><div class="net-stat"><b class="text-amber-300">ERP / multi-module</b><div class="text-white font-bold mt-1">₹2.5 – ₹8 lakh+</div><p class="text-slate-400 text-[10px] mt-1">Modules, migration and compliance</p></div><div class="net-stat"><b class="text-pink-300">Mobile app MVP</b><div class="text-white font-bold mt-1">₹2 – ₹6 lakh+</div><p class="text-slate-400 text-[10px] mt-1">Platform and feature dependent</p></div><div class="net-stat"><b class="text-fuchsia-300">SaaS MVP</b><div class="text-white font-bold mt-1">₹4 – ₹12 lakh+</div><p class="text-slate-400 text-[10px] mt-1">Multi-user, billing and hosting</p></div><div class="net-stat"><b class="text-orange-300">E-commerce / marketplace</b><div class="text-white font-bold mt-1">Custom quote</div><p class="text-slate-400 text-[10px] mt-1">Catalogue, payments and logistics</p></div><div class="net-stat"><b class="text-lime-300">Enterprise platform</b><div class="text-white font-bold mt-1">₹10 lakh – ₹40 lakh+</div><p class="text-slate-400 text-[10px] mt-1">Complex ERP/CRM and integrations</p></div></div><p class="text-[9px] text-slate-400 mt-3">GST, hosting, paid APIs, migration, support and maintenance may be additional. Final quotation follows a written scope and milestone plan. Market reference: Infovion 2026 India software pricing guide; actual quotes vary by vendor and project complexity.</p></div><div class="text-center mt-5"><a class="gold-btn inline-flex px-5 py-3 rounded-xl text-xs uppercase tracking-wider" href="#quote-calculator">Request Software Quote</a></div>
+</div>
+</section>
+<section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full" id="packages">
+<div class="text-center mb-10">
+<span class="text-goldAccent text-xs uppercase font-extrabold tracking-widest">Individual Color-Coded Packages</span>
+<h2 class="font-cinzel text-3xl sm:text-5xl font-extrabold text-white mt-1">Services &amp; Pricing Details</h2>
+<p class="text-gray-400 text-xs sm:text-sm max-w-2xl mx-auto mt-2">
+                    Displayed amounts are indicative starting prices, not fixed invoices. Select a service to prepare an enquiry; final scope, timeline, taxes and quotation are confirmed separately.
+                </p>
+<div class="w-24 h-1 bg-gradient-to-r from-goldAccent to-yellow-600 mx-auto mt-4 rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"><div class="glass-panel pkg-emerald rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-emeraldAccent text-black font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">Web &amp; Software Emerald</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-emeraldAccent/15 border border-emeraldAccent/40 flex items-center justify-center text-emeraldAccent text-xl mb-4">
+<i class="fa-solid fa-code"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">Web, Software &amp; Business Dev</h3>
+<p class="text-[11px] text-emeraldAccent font-semibold uppercase tracking-wider mb-3">Websites, Software Solutions &amp; Growth</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Software Developer, Web Designer, and Business Developer creating custom Windows desktop software, business applications, responsive websites, and digital workflows.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Starting Price</span>
+<span class="font-cinzel text-2xl font-bold text-emeraldAccent">₹28,000</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-emeraldAccent text-black font-bold text-xs hover:bg-white transition-colors cursor-pointer" onclick="openPackageModal('Web, Software &amp; Business Dev', 28000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+<div class="glass-panel pkg-gold rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-goldAccent text-black font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">Broadcast Gold</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-goldAccent/15 border border-goldAccent/40 flex items-center justify-center text-goldAccent text-xl mb-4">
+<i class="fa-solid fa-tv"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">TV Channel Ident &amp; Broadcast</h3>
+<p class="text-[11px] text-goldAccent font-semibold uppercase tracking-wider mb-3">Channel Idents, Sports &amp; Podcast Lower Thirds</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            TV Channel Ident Creator, Sports Broadcast Lower Thirds Designer, Podcast graphics, channel bumpers, and broadcast title motion graphics.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Starting Price</span>
+<span class="font-cinzel text-2xl font-bold text-goldAccent">₹15,000</span>
+</div>
+<button class="gold-btn magnetic-el px-4 py-2 rounded-xl text-xs uppercase cursor-pointer" onclick="openPackageModal('TV Channel Ident &amp; Broadcast', 15000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+<div class="glass-panel pkg-cyan rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-cyanAccent text-black font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">Corporate Cyan</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-cyanAccent/15 border border-cyanAccent/40 flex items-center justify-center text-cyanAccent text-xl mb-4">
+<i class="fa-solid fa-building"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">MNC Logo Intro &amp; Luxury Promo</h3>
+<p class="text-[11px] text-cyanAccent font-semibold uppercase tracking-wider mb-3">Openers, Logo Reveals &amp; Corporate Promos</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            MNC Company Logo Intro &amp; Opener, Corporate Promo, Luxury Project Maker, high-impact Logo Reveal, and executive presentation visuals.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Starting Price</span>
+<span class="font-cinzel text-2xl font-bold text-cyanAccent">₹20,000</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-cyanAccent text-black font-bold text-xs hover:bg-white transition-colors cursor-pointer" onclick="openPackageModal('MNC Logo Intro &amp; Luxury Promo', 20000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+<div class="glass-panel pkg-purple rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-purpleAccent text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">3D &amp; Motion Purple</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-purpleAccent/15 border border-purpleAccent/40 flex items-center justify-center text-purpleAccent text-xl mb-4">
+<i class="fa-solid fa-cubes"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">Motion Graphics, Video &amp; 2D/3D</h3>
+<p class="text-[11px] text-purpleAccent font-semibold uppercase tracking-wider mb-3">Editor, Title Designer &amp; 2D/3D Artist</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Motion Graphics Designer, Video Editor, 2D &amp; 3D Designer, and Title Motion Graphics Designer for commercials, reels, campaigns &amp; films.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Starting Price</span>
+<span class="font-cinzel text-2xl font-bold text-purpleAccent">₹18,000</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-purpleAccent text-white font-bold text-xs hover:opacity-90 transition-opacity cursor-pointer" onclick="openPackageModal('Motion Graphics, Video &amp; 2D/3D', 18000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+
+<div class="glass-panel pkg-emerald rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-emeraldAccent text-black font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">Premium Software Development</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-emeraldAccent/15 border border-emeraldAccent/40 flex items-center justify-center text-emeraldAccent text-xl mb-4">
+<i class="fa-solid fa-laptop-code"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">Software Developer</h3>
+<p class="text-[11px] text-emeraldAccent font-semibold uppercase tracking-wider mb-3">Enterprise • Web • Mobile • Cloud • Automation</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">Custom business and enterprise software: ERP, CRM, HRMS, payroll, accounting, GST billing, inventory, POS, e-commerce, school/college management, LMS, hospital/clinic, pharmacy, booking, ticketing, logistics, fleet, property, customer portals, SaaS, cloud, database, API integration, AI assistants, analytics, and workflow automation.</p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Starting Price</span>
+<span class="font-cinzel text-2xl font-bold text-emeraldAccent">₹35,000</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-emeraldAccent text-black font-bold text-xs hover:bg-white transition-colors cursor-pointer" onclick="openPackageModal('Software Developer', 35000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+<div class="glass-panel pkg-red rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-redAccent text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">System &amp; Gaming Orange</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-redAccent/15 border border-redAccent/40 flex items-center justify-center text-redAccent text-xl mb-4">
+<i class="fa-solid fa-desktop"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">System &amp; Gaming PC Builder</h3>
+<p class="text-[11px] text-redAccent font-semibold uppercase tracking-wider mb-3">Custom Rigs, Sales &amp; Service</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            System Builder, Gaming System Builder, and Sales &amp; Service for high-FPS gaming rigs, 3D/video editing workstations, upgrades, and repairs.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Build / Service Fee</span>
+<span class="font-cinzel text-2xl font-bold text-redAccent">₹10,000</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-redAccent text-white font-bold text-xs hover:opacity-90 transition-opacity cursor-pointer" onclick="openPackageModal('System &amp; Gaming PC Builder', 10000)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+<div class="glass-panel pkg-rose rounded-3xl p-6 flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-roseAccent text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-bl-xl">Capture &amp; CC Rose</div>
+<div>
+<div class="w-12 h-12 rounded-2xl bg-roseAccent/15 border border-roseAccent/40 flex items-center justify-center text-roseAccent text-xl mb-4">
+<i class="fa-solid fa-video"></i>
+</div>
+<h3 class="font-cinzel text-lg font-extrabold text-white">Blackmagic DeckLink &amp; Cloud Services</h3>
+<p class="text-[11px] text-roseAccent font-semibold uppercase tracking-wider mb-3">DeckLink PCIe &amp; Software Setup Enquiry</p>
+<p class="text-xs text-gray-300 leading-relaxed mb-4">
+                            Blackmagic DeckLink card consultation, capture/playback setup, cloud workflow guidance and Adobe Creative Cloud setup. Contact for availability and details.
+                        </p>
+</div>
+<div class="pt-4 border-t border-white/10 flex items-center justify-between">
+<div>
+<span class="text-[10px] text-gray-400 uppercase block">Service Type</span>
+<span class="font-cinzel text-lg font-bold text-roseAccent">No Fixed Rate • Enquiry</span>
+</div>
+<button class="px-4 py-2 rounded-xl bg-roseAccent text-white font-bold text-xs hover:opacity-90 transition-opacity cursor-pointer" onclick="openPackageModal('Blackmagic DeckLink & Cloud Services', 0)">
+                            Select / Edit
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section class="py-10 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full" id="quote-calculator">
+<div class="glass-panel border-goldAccent/40 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-royalDark via-obsidian to-royalCard">
+<div class="text-center mb-8">
+<span class="text-goldAccent text-xs uppercase font-extrabold tracking-widest">Custom Budget &amp; Price Editor</span>
+<h2 class="font-cinzel text-2xl sm:text-4xl font-extrabold text-white mt-1">Interactive Quote Builder</h2>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
+<div class="space-y-4">
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Select Service / Software Type</label>
+<p class="text-[10px] text-gray-400 mb-2">Choose from the expanded software list. Software prices are indicative starting estimates based on project scope; edit the amount below for your final quote.</p>
+<select class="w-full bg-royalDark border border-white/20 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-goldAccent" id="calcPackage" onchange="onPackageDropdownChange()"><option value="Web, Software &amp; Business Dev|28000">Web, Software &amp; Business Dev (₹28,000)</option>
+<option value="TV Channel Ident &amp; Broadcast|15000">TV Channel Ident &amp; Broadcast (₹15,000)</option>
+<option value="MNC Logo Intro &amp; Luxury Promo|20000">MNC Logo Intro &amp; Luxury Promo (₹20,000)</option>
+<option value="Motion Graphics, Video &amp; 2D/3D|18000">Motion Graphics, Video &amp; 2D/3D (₹18,000)</option>
+
+<option value="Software Developer|35000">Software Developer (₹35,000)</option>
+<option value="System &amp; Gaming PC Builder|10000">System &amp; Gaming PC Builder (₹10,000)</option>
+<option value="Blackmagic DeckLink &amp; Cloud Services|0">Blackmagic DeckLink &amp; Cloud Services (Enquiry – No Fixed Rate)</option>
+<optgroup label="Business &amp; Enterprise">
+<option value="ERP Software|65000">ERP Software (Starting ₹65,000)</option>
+<option value="CRM Software|35000">CRM Software (Starting ₹35,000)</option>
+<option value="HRMS Software|45000">HRMS Software (Starting ₹45,000)</option>
+<option value="Payroll Management Software|30000">Payroll Management Software (Starting ₹30,000)</option>
+<option value="Accounting Software|28000">Accounting Software (Starting ₹28,000)</option>
+<option value="GST Billing &amp; Invoicing Software|18000">GST Billing &amp; Invoicing Software (Starting ₹18,000)</option>
+<option value="Inventory Management Software|30000">Inventory Management Software (Starting ₹30,000)</option>
+<option value="Warehouse Management Software|45000">Warehouse Management Software (Starting ₹45,000)</option>
+<option value="Procurement Management Software|40000">Procurement Management Software (Starting ₹40,000)</option>
+<option value="Document Management System|30000">Document Management System (Starting ₹30,000)</option>
+<option value="Project Management Software|35000">Project Management Software (Starting ₹35,000)</option>
+<option value="Task &amp; Workflow Management Software|28000">Task &amp; Workflow Management Software (Starting ₹28,000)</option>
+<option value="Business Intelligence Dashboard|45000">Business Intelligence Dashboard (Starting ₹45,000)</option>
+</optgroup>
+<optgroup label="Retail, POS &amp; Commerce">
+<option value="POS Billing Software|18000">POS Billing Software (Starting ₹18,000)</option>
+<option value="Retail Shop Management Software|25000">Retail Shop Management Software (Starting ₹25,000)</option>
+<option value="Supermarket Management Software|35000">Supermarket Management Software (Starting ₹35,000)</option>
+<option value="Restaurant Management Software|28000">Restaurant Management Software (Starting ₹28,000)</option>
+<option value="Hotel POS Software|30000">Hotel POS Software (Starting ₹30,000)</option>
+<option value="E-Commerce Website &amp; App|45000">E-Commerce Website &amp; App (Starting ₹45,000)</option>
+<option value="Online Marketplace Platform|65000">Online Marketplace Platform (Starting ₹65,000)</option>
+<option value="Order Management Software|28000">Order Management Software (Starting ₹28,000)</option>
+<option value="Customer Loyalty Software|22000">Customer Loyalty Software (Starting ₹22,000)</option>
+<option value="Multi-Branch Business Management Software|50000">Multi-Branch Business Management Software (Starting ₹50,000)</option>
+</optgroup>
+<optgroup label="Education &amp; Healthcare">
+<option value="School Management Software|35000">School Management Software (Starting ₹35,000)</option>
+<option value="College Management Software|50000">College Management Software (Starting ₹50,000)</option>
+<option value="Learning Management System (LMS)|40000">Learning Management System (LMS) (Starting ₹40,000)</option>
+<option value="Online Examination Software|25000">Online Examination Software (Starting ₹25,000)</option>
+<option value="Student Information System|30000">Student Information System (Starting ₹30,000)</option>
+<option value="Library Management Software|22000">Library Management Software (Starting ₹22,000)</option>
+<option value="Hospital Management Software|75000">Hospital Management Software (Starting ₹75,000)</option>
+<option value="Clinic Management Software|30000">Clinic Management Software (Starting ₹30,000)</option>
+<option value="Patient Appointment Software|18000">Patient Appointment Software (Starting ₹18,000)</option>
+<option value="Pharmacy Management Software|35000">Pharmacy Management Software (Starting ₹35,000)</option>
+<option value="Diagnostic Lab Management Software|45000">Diagnostic Lab Management Software (Starting ₹45,000)</option>
+</optgroup>
+<optgroup label="Industry &amp; Operations">
+<option value="Manufacturing ERP Software|75000">Manufacturing ERP Software (Starting ₹75,000)</option>
+<option value="Production Management Software|45000">Production Management Software (Starting ₹45,000)</option>
+<option value="Quality Control Software|35000">Quality Control Software (Starting ₹35,000)</option>
+<option value="Maintenance Management Software|30000">Maintenance Management Software (Starting ₹30,000)</option>
+<option value="Fleet Management Software|35000">Fleet Management Software (Starting ₹35,000)</option>
+<option value="Transport Management Software|40000">Transport Management Software (Starting ₹40,000)</option>
+<option value="Logistics Management Software|45000">Logistics Management Software (Starting ₹45,000)</option>
+<option value="Supply Chain Management Software|60000">Supply Chain Management Software (Starting ₹60,000)</option>
+<option value="Vehicle Service Centre Software|25000">Vehicle Service Centre Software (Starting ₹25,000)</option>
+<option value="Asset Management Software|30000">Asset Management Software (Starting ₹30,000)</option>
+</optgroup>
+<optgroup label="Booking, Property &amp; Services">
+<option value="Hotel Management &amp; Booking Software|45000">Hotel Management &amp; Booking Software (Starting ₹45,000)</option>
+<option value="Travel &amp; Tour Booking Platform|40000">Travel &amp; Tour Booking Platform (Starting ₹40,000)</option>
+<option value="Ticket Booking Software|30000">Ticket Booking Software (Starting ₹30,000)</option>
+<option value="Event Management Software|30000">Event Management Software (Starting ₹30,000)</option>
+<option value="Appointment Booking Software|18000">Appointment Booking Software (Starting ₹18,000)</option>
+<option value="Real Estate Management Software|35000">Real Estate Management Software (Starting ₹35,000)</option>
+<option value="Property Rental Management Software|30000">Property Rental Management Software (Starting ₹30,000)</option>
+<option value="CRM for Service Businesses|28000">CRM for Service Businesses (Starting ₹28,000)</option>
+<option value="Courier &amp; Delivery Management Software|35000">Courier &amp; Delivery Management Software (Starting ₹35,000)</option>
+</optgroup>
+<optgroup label="Web, Mobile &amp; SaaS">
+<option value="Business Website|12000">Business Website (Starting ₹12,000)</option>
+<option value="Custom Web Application|35000">Custom Web Application (Starting ₹35,000)</option>
+<option value="Android Application|35000">Android Application (Starting ₹35,000)</option>
+<option value="iOS Application|45000">iOS Application (Starting ₹45,000)</option>
+<option value="Cross-Platform Mobile Application|50000">Cross-Platform Mobile Application (Starting ₹50,000)</option>
+<option value="Customer Portal|30000">Customer Portal (Starting ₹30,000)</option>
+<option value="Vendor Portal|30000">Vendor Portal (Starting ₹30,000)</option>
+<option value="SaaS Platform|65000">SaaS Platform (Starting ₹65,000)</option>
+<option value="Admin Dashboard &amp; Analytics Portal|35000">Admin Dashboard &amp; Analytics Portal (Starting ₹35,000)</option>
+<option value="Membership &amp; Subscription Platform|35000">Membership &amp; Subscription Platform (Starting ₹35,000)</option>
+</optgroup>
+<optgroup label="Cloud, Data, AI &amp; Integration">
+<option value="Cloud-Based Business Software|50000">Cloud-Based Business Software (Starting ₹50,000)</option>
+<option value="Database Management Application|30000">Database Management Application (Starting ₹30,000)</option>
+<option value="API Integration Platform|25000">API Integration Platform (Starting ₹25,000)</option>
+<option value="AI Business Assistant|40000">AI Business Assistant (Starting ₹40,000)</option>
+<option value="AI Chatbot &amp; Customer Support|25000">AI Chatbot &amp; Customer Support (Starting ₹25,000)</option>
+<option value="Document Automation Software|25000">Document Automation Software (Starting ₹25,000)</option>
+<option value="Data Analytics &amp; Reporting Software|35000">Data Analytics &amp; Reporting Software (Starting ₹35,000)</option>
+<option value="Cybersecurity Monitoring Dashboard|50000">Cybersecurity Monitoring Dashboard (Starting ₹50,000)</option>
+<option value="Fintech Management Platform|80000">Fintech Management Platform (Starting ₹80,000)</option>
+<option value="Payment &amp; Subscription Integration|18000">Payment &amp; Subscription Integration (Starting ₹18,000)</option>
+<option value="Custom Automation System|25000">Custom Automation System (Starting ₹25,000)</option>
+</optgroup>
+<optgroup label="Creative, Media &amp; Specialized">
+<option value="Photo Studio Management Software|35000">Photo Studio Management Software (Starting ₹35,000)</option>
+<option value="Digital Asset Management Software|40000">Digital Asset Management Software (Starting ₹40,000)</option>
+<option value="Video Production Workflow Software|45000">Video Production Workflow Software (Starting ₹45,000)</option>
+<option value="Broadcast Automation Software|60000">Broadcast Automation Software (Starting ₹60,000)</option>
+<option value="Media Library Management Software|30000">Media Library Management Software (Starting ₹30,000)</option>
+<option value="Digital Signage Management Software|30000">Digital Signage Management Software (Starting ₹30,000)</option>
+<option value="Custom Desktop Application|35000">Custom Desktop Application (Starting ₹35,000)</option>
+<option value="Custom Windows Software|30000">Custom Windows Software (Starting ₹30,000)</option>
+<option value="Custom Software Development|35000">Custom Software Development (Starting ₹35,000)</option>
+</optgroup>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Editable Base Price (₹)</label>
+<input class="w-full bg-obsidian border border-goldAccent/50 rounded-xl px-3.5 py-2.5 text-goldAccent font-bold focus:outline-none" id="editableBasePrice" oninput="recalculateFromBase()" type="number" value="15000"/>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Proposed Estimate (₹)</label>
+<input class="w-full bg-obsidian border border-cyanAccent/50 rounded-xl px-3.5 py-2.5 text-cyanAccent font-bold focus:outline-none" id="editablePrice" type="number" value="15000"/>
+</div>
+</div>
+<div class="rounded-xl border border-cyanAccent/20 bg-royalDark/70 p-3 text-gray-300">Select a service or software type. Requirements will be included in your WhatsApp / email enquiry. No automatic upgrade charges.</div>
+</div>
+<div class="space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Your Name</label>
+<input class="w-full bg-royalDark border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none" id="custName" placeholder="Your name" type="text"/>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Phone / WhatsApp</label>
+<input class="w-full bg-royalDark border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none" id="custPhone" placeholder="Your phone number" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Project / Hardware Notes</label>
+<textarea class="w-full bg-royalDark border border-white/20 rounded-xl px-3.5 py-2.5 text-white focus:outline-none" id="custNotes" placeholder="Share requirements..." rows="2"></textarea>
+</div>
+<div class="p-4 rounded-2xl bg-royalDark border border-white/10 space-y-1.5" id="summaryList"></div>
+<div class="flex flex-wrap gap-2.5">
+<button class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 px-4 rounded-xl text-xs uppercase flex items-center justify-center gap-2 cursor-pointer" onclick="sendQuoteWhatsApp()">
+<i class="fa-brands fa-whatsapp text-base"></i> Send WhatsApp
+                            </button>
+<button class="flex-1 gold-btn py-3 px-4 rounded-xl text-xs uppercase font-extrabold flex items-center justify-center gap-2 cursor-pointer" onclick="sendQuoteEmail()">
+<i class="fa-solid fa-envelope"></i> Send Email
+                            </button>
+<button class="px-4 py-3 rounded-xl bg-royalDark border border-white/20 text-white hover:border-goldAccent text-xs font-bold uppercase cursor-pointer" onclick="copyQuoteText()">
+<i class="fa-solid fa-copy"></i> Copy
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-8 px-4 lm-wide mx-auto w-full" id="interactive-preview">
+<style>
+.lm{background:#0b0e1a;border:1px solid #ffffff22;border-radius:22px;padding:18px;display:grid;gap:12px;color:#fff}
+.lm h2{font-size:22px;font-weight:800;text-align:center}
+.lm label{font-size:13px;color:#aab1c6;display:grid;gap:4px}
+.lm label{min-width:0}.lm input,.lm select{box-sizing:border-box;width:100%;background:#151a2c;color:#fff;border:1px solid #ffffff22;border-radius:10px;padding:9px;min-height:42px}
+.lm canvas{width:100%;max-height:60vh;object-fit:contain;background:#000;border-radius:14px}
+.lm-pick{display:grid;gap:8px}.lm-nav{display:grid;grid-template-columns:56px 1fr 56px;gap:8px}.lm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.lm .lm-grid button{padding:0;min-height:0;background:none;border:2px solid transparent;border-radius:8px;overflow:hidden}.lm .lm-grid button[aria-pressed="true"]{border-color:#fff}.lm .lm-grid canvas{display:block;border-radius:0}
+.lm-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lm button{min-height:48px;border-radius:12px;border:0;font-weight:800;background:#fff;color:#0b0e1a}
+.lm button:disabled{opacity:.5}
+</style>
+<div class="lm3">
+<div class="lm lm-side lm-bgs"><div class="lm-pick"><b>Background (1 to 1200) <span id="lm-bn-name"></span></b>
+  <div class="lm-nav"><button type="button" data-k="bn" data-d="-12" aria-label="Previous 12">‹</button><input type="number" id="lm-bn" min="1" max="1200" value="1" aria-label="Background (1 to 1200) number"><button type="button" data-k="bn" data-d="12" aria-label="Next 12">›</button></div>
+  <div class="lm-grid" id="lm-bn-grid"></div></div></div>
+<div class="lm lm-main">
+ <h2>Logo Video Maker</h2>
+ <canvas id="lm-canvas" width="1280" height="720"></canvas>
+ <div class="lm-row"><button type="button" id="lm-auto">Auto design</button><button type="button" id="lm-save">Download video</button></div>
+ <p id="lm-note" role="status" style="font-size:13px;text-align:center"></p>
+ 
+ 
+ <label>Video length<select id="lm-len"><option value="5">5 seconds</option><option value="15">15 seconds</option><option value="30" selected>30 seconds</option></select></label>
+ <label>Music<select id="lm-music"><option value="0">No music</option></select></label>
+ <button type="button" id="lm-play">Play music</button>
+ <label>Or add your own music<input type="file" id="lm-own-music" accept="audio/*"></label>
+ <label>Music volume<input type="range" id="lm-vol" min="0" max="100" value="70"></label>
+ <label>Your logo<input type="file" id="lm-logo" accept="image/*"></label>
+ <label>Name<input id="lm-text" value="YOUR BRAND" maxlength="40"></label>
+ <label>Tagline<input id="lm-tag" value="Your tagline here" maxlength="60"></label>
+ <div class="lm-row">
+  <label>Video size<select id="lm-size"><option value="1280x720">Landscape 16:9</option><option value="720x1280">Reels 9:16</option><option value="1080x1080">Square 1:1</option></select></label>
+  <label>Font<select id="lm-font"><option value="Cinzel, serif">Classic</option><option value="system-ui, sans-serif">Modern</option><option value="Georgia, serif">Elegant</option><option value="Impact, sans-serif">Bold</option></select></label>
+  <label>Background colors<select id="lm-own"><option value="">From background number</option><option value="1">My two colours</option><option value="2">My single colour (Color 1)</option></select></label>
+  <label>Color 1<input type="color" id="lm-c1" value="#14204a"></label>
+  <label>Color 2<input type="color" id="lm-c2" value="#6a1b7a"></label>
+  <label>Text color<input type="color" id="lm-tc" value="#ffffff"></label>
+  <label>Logo size<input type="range" id="lm-ls" min="15" max="60" value="34"></label>
+ </div>
+</div>
+<div class="lm lm-side lm-des"><div class="lm-pick"><b>Design (1 to 1200) <span id="lm-dn-name"></span></b>
+  <div class="lm-nav"><button type="button" data-k="dn" data-d="-12" aria-label="Previous 12">‹</button><input type="number" id="lm-dn" min="1" max="1200" value="1" aria-label="Design (1 to 1200) number"><button type="button" data-k="dn" data-d="12" aria-label="Next 12">›</button></div>
+  <div class="lm-grid" id="lm-dn-grid"></div></div></div>
+</div>
+</section>
+<section class="software-ticker-wrap" aria-label="Software and technology brands">
+  <div class="ticker-heading"><span class="ticker-live-dot"></span> SOFTWARE • CREATIVE • TECHNOLOGY</div>
+  <div class="software-ticker"><div class="software-ticker-track">
+    <div class="software-ticker-group">
+      <span>🐍 PYTHON</span><span>✦ AUTODESK MAYA</span><span>◈ ADOBE</span><span>◉ BLENDER</span><span>▣ WINDOWS</span><span>◌ DAVINCI RESOLVE</span><span>▶ PREMIERE PRO</span><span>✧ AFTER EFFECTS</span><span>◉ OBS STUDIO</span><span>⌘ VISUAL STUDIO</span><span>◇ FIGMA</span><span>◈ UNITY</span><span>◉ UNREAL ENGINE</span>
+    </div>
+    <div class="software-ticker-group" aria-hidden="true">
+      <span>🐍 PYTHON</span><span>✦ AUTODESK MAYA</span><span>◈ ADOBE</span><span>◉ BLENDER</span><span>▣ WINDOWS</span><span>◌ DAVINCI RESOLVE</span><span>▶ PREMIERE PRO</span><span>✧ AFTER EFFECTS</span><span>◉ OBS STUDIO</span><span>⌘ VISUAL STUDIO</span><span>◇ FIGMA</span><span>◈ UNITY</span><span>◉ UNREAL ENGINE</span>
+    </div>
+  </div></div>
+</section>
+
+<footer class="py-10 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-royalDark/90" id="contact">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start text-xs">
+<div>
+<h3 class="font-cinzel text-xl font-extrabold gold-text mb-2">ZOOMSANTHOSH</h3>
+<p class="text-gray-400 mb-4">Santhosh Kumar • Motion Graphics, 3D VFX, Web/Software, Custom Systems &amp; Broadcast Solutions.</p>
+<div class="space-y-1.5 text-gray-300">
+<p><i class="fa-solid fa-envelope text-cyanAccent mr-2"></i> zoomsanthosh@gmail.com</p>
+<p><i class="fa-solid fa-phone text-emeraldAccent mr-2"></i> +91 89256 77583 / +91 95668 63420</p>
+</div>
+</div>
+<form class="glass-panel p-5 rounded-2xl space-y-3" onsubmit="handleDirectEmail(event)">
+<h4 class="font-bold text-sm text-white">Quick Direct Email</h4>
+<input class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2 text-white focus:outline-none" id="quickName" placeholder="Your Name" required="" type="text"/>
+<input class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2 text-white focus:outline-none" id="quickEmail" placeholder="Your Email" required="" type="email"/>
+<textarea class="w-full bg-obsidian border border-white/15 rounded-xl px-3.5 py-2 text-white focus:outline-none" id="quickMsg" placeholder="Your message..." required="" rows="2"></textarea>
+<button class="gold-btn px-5 py-2.5 rounded-xl text-xs uppercase font-extrabold cursor-pointer" type="submit">
+                        Send Email
+                    </button>
+</form>
+</div>
+</footer>
+
+<div class="mt-auto py-4 px-4 border-t border-white/5 text-center text-[11px] text-gray-500">
+            © 2027 zoomsanthosh. All rights reserved.
+        </div>
+</div>
+<div class="hidden fixed inset-0 z-[120] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" id="package-edit-modal">
+<div class="glass-panel border-goldAccent/50 bg-royalCard rounded-3xl max-w-lg w-full p-6 relative overflow-hidden shadow-2xl max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
+<div>
+<span class="text-[10px] text-goldAccent font-extrabold uppercase tracking-widest">Interactive Package Editor</span>
+<h3 class="font-cinzel text-xl font-extrabold text-white" id="modalPkgTitle">Package Name</h3>
+</div>
+<button class="text-gray-400 hover:text-goldAccent text-2xl font-bold cursor-pointer" onclick="closePackageModal()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="space-y-4 text-xs">
+<div id="modalPriceWrap">
+<label class="block text-gray-400 uppercase font-bold mb-1">Custom Price (₹)</label>
+<input class="w-full bg-obsidian border border-goldAccent/60 rounded-xl px-4 py-2.5 text-base font-extrabold text-goldAccent focus:outline-none" id="modalPriceInput" oninput="updateModalTotal()" type="number"/>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1.5">Select Requirement</label>
+<select id="modalServiceNeed" class="w-full bg-royalDark border border-white/20 rounded-xl px-3 py-2.5 text-white focus:outline-none">
+<option>Custom design / development</option><option>Features and workflow discussion</option><option>Installation and setup</option><option>Cloud / remote access enquiry</option><option>Consultation and availability</option>
+</select>
+<p class="text-gray-400 mt-1.5" id="modalServiceHint">Choose the requirement that matches this service.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Your Name</label>
+<input class="w-full bg-royalDark border border-white/20 rounded-xl px-3 py-2 text-white focus:outline-none" id="modalCustName" placeholder="Enter name" type="text"/>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Phone / WhatsApp</label>
+<input class="w-full bg-royalDark border border-white/20 rounded-xl px-3 py-2 text-white focus:outline-none" id="modalCustPhone" placeholder="Enter phone" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-gray-400 uppercase font-bold mb-1">Custom Notes / Specs</label>
+<textarea class="w-full bg-royalDark border border-white/20 rounded-xl px-3 py-2 text-white focus:outline-none" id="modalCustNotes" placeholder="Describe the selected service, software features, platform, design or setup you need..." rows="2"></textarea>
+</div>
+<div class="pt-3 border-t border-white/10 flex items-center justify-between">
+<span class="text-gray-400 uppercase font-bold">Total Proposed Quote:</span>
+<span class="font-cinzel text-xl font-extrabold gold-text" id="modalTotalVal">₹0</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+<button class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold py-3 rounded-xl text-xs uppercase flex items-center justify-center gap-2 cursor-pointer" onclick="sendModalWhatsApp()">
+<i class="fa-brands fa-whatsapp text-base"></i> Send to WhatsApp
+                    </button>
+<button class="w-full gold-btn py-3 rounded-xl text-xs uppercase font-extrabold flex items-center justify-center gap-2 cursor-pointer" onclick="sendModalEmail()">
+<i class="fa-solid fa-envelope"></i> Send to Email
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- SANTHOSH AI AUTO-REPLY BOT (GEMINI & CHATGPT STYLE) -->
+<div class="fixed bottom-5 right-5 z-50" id="chatbot-container">
+<button aria-label="Open Santhosh AI Assistant" class="santhosh-ai-launch w-14 h-14 rounded-full gold-btn magnetic-el flex items-center justify-center shadow-2xl relative cursor-pointer" id="chat-toggle" onclick="toggleLuxuryBot()">
+<i class="fa-solid fa-robot text-black text-xl"></i>
+<span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emeraldAccent rounded-full border-2 border-obsidian"></span>
+</button>
+<div class="absolute bottom-16 right-0 w-[320px] sm:w-[385px] bg-royalCard border border-goldAccent/45 rounded-3xl shadow-2xl flex flex-col overflow-hidden max-h-[540px] hidden" id="chat-window" role="dialog" aria-label="Santhosh website chat">
+<div id="chat-header" class="bg-gradient-to-r from-goldAccent via-amber-400 to-cyanAccent p-3.5 text-black flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="sa-robot-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i><span class="sa-robot-eye"></span></div>
+<div>
+<h4 class="font-extrabold text-xs uppercase tracking-wider leading-tight text-slate-950">SANTHOSH AI</h4>
+<span class="text-[10px] font-bold text-slate-900">WEBSITE ASSISTANT</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Close Santhosh AI" class="text-black font-bold text-lg px-1 hover:opacity-75 cursor-pointer" onclick="toggleLuxuryBot()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+</div>
+<div class="p-3.5 flex-1 overflow-y-auto space-y-3 text-xs min-h-[250px] max-h-[300px] bg-obsidian/95" id="chat-stream">
+<div class="flex flex-col items-start">
+<div class="bg-royalDark border border-goldAccent/30 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-[90%] shadow-sm">
+<strong>Santhosh AI:</strong> Welcome to <strong>ZOOMSANTHOSH</strong>! Ask me about our services, software development, packages, pricing, or contact details. I provide instant answers using information available on this website.
+                    </div>
+<span class="text-[9px] text-gray-500 mt-1 ml-1">ZOOMSANTHOSH WEBSITE CHAT</span>
+</div>
+</div>
+<div class="p-2 border-t border-white/10 bg-royalDark flex flex-wrap gap-1.5 text-[10px]">
+<button class="px-2.5 py-1 rounded-full bg-white/10 text-gray-200 border border-white/15 cursor-pointer" onclick="clearBotChat()" title="Clear conversation">✕ Clear Chat</button>
+<button class="px-2.5 py-1 rounded-full bg-goldAccent/15 text-goldAccent border border-goldAccent/30 cursor-pointer" onclick="botQuickReply('Price list and package details')">💰 Price List</button>
+<button class="px-2.5 py-1 rounded-full bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30 cursor-pointer" onclick="botQuickReply('What services do you offer?')">👨‍💻 What I Do</button>
+<button class="px-2.5 py-1 rounded-full bg-purpleAccent/15 text-purpleAccent border border-purpleAccent/30 cursor-pointer" onclick="botQuickReply('Software Developer price')">💻 Software Price</button>
+<button class="px-2.5 py-1 rounded-full bg-cyanAccent/15 text-cyanAccent border border-cyanAccent/30 cursor-pointer" onclick="botQuickReply('Gaming PC Build and hardware service')">🎮 Gaming PC</button>
+<button class="px-2.5 py-1 rounded-full bg-redAccent/15 text-redAccent border border-redAccent/30 cursor-pointer" onclick="botQuickReply('Official Adobe Creative Cloud setup')">☁️ Adobe Setup</button>
+<button class="px-2.5 py-1 rounded-full bg-emeraldAccent/15 text-emeraldAccent border border-emeraldAccent/30 cursor-pointer" onclick="botQuickReply('Contact Santhosh via WhatsApp')">📲 WhatsApp</button>
+</div>
+<div class="px-3 pt-2 bg-royalDark flex items-center gap-2">
+<label for="ai-language" class="text-[10px] text-gray-400">Language</label>
+<span class="flex-1 bg-obsidian border border-white/15 rounded-lg px-2 py-1.5 text-[11px] text-white">English</span>
+<button type="button" id="ai-voice-toggle" title="Read replies aloud" class="border border-white/15 rounded-lg px-2 py-1.5 text-cyanAccent text-xs" onclick="toggleAiVoice()"><i class="fa-solid fa-volume-high"></i></button>
+<button type="button" title="Speak your question" class="border border-white/15 rounded-lg px-2 py-1.5 text-emerald-300 text-xs" onclick="startAiListening()"><i class="fa-solid fa-microphone"></i></button>
+</div>
+<div class="p-2.5 bg-royalDark border-t border-white/10 flex gap-2">
+<input class="flex-1 min-w-0 bg-obsidian border border-white/20 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyanAccent" id="chat-input" onkeydown="if(event.key==='Enter') handleBotInput()" placeholder="Ask about our services, pricing or contact..." type="text"/>
+<button aria-label="Send Message" class="gold-btn px-3.5 py-2 rounded-xl text-xs cursor-pointer" onclick="handleBotInput()"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</div>
+</div>
+<script>
+
+        const CF='https://speed.cloudflare.com';
+        const TICKS=[0,5,10,50,100,250,500,750,1000];
+        const $id=i=>document.getElementById(i);
+        let gShown=0,gTarget=0,gFrame=0;
+        function setSpeedGauge(v){
+            gTarget=Math.max(0,v||0);
+            if(!gFrame)gFrame=requestAnimationFrame(stepGauge);
+        }
+        function stepGauge(){
+            gShown+=(gTarget-gShown)*0.12;
+            if(Math.abs(gTarget-gShown)<0.05)gShown=gTarget;
+            let i=1; while(i<TICKS.length-1&&gShown>TICKS[i])i++;
+            const f=Math.min(1,(gShown-TICKS[i-1])/(TICKS[i]-TICKS[i-1]));
+            $id('ost-fill').setAttribute('stroke-dasharray',`${Math.max(.1,(i-1+f)*33.75)} 360`);
+            $id('speed-gauge-value').textContent=gShown.toFixed(2);
+            gFrame=gShown===gTarget?0:requestAnimationFrame(stepGauge);
+        }
+        async function pingOnce(signal){
+            const t=performance.now();
+            const r=await fetch(`${CF}/__down?bytes=0&cb=${Math.random()}`,{cache:'no-store',signal});
+            if(!r.ok)throw new Error('ping');
+            await r.arrayBuffer();
+            return performance.now()-t;
+        }
+        const median=a=>a.length?Math.round([...a].sort((x,y)=>x-y)[a.length>>1]):'—';
+
+        // Runs parallel streams for a fixed time and updates the dial live
+        async function measure(worker,outId,pingId,color){
+            const ctl=new AbortController(), pings=[], start=performance.now();
+            let bytes=0, base=0, baseT=start, mbps=0;
+            
+            setSpeedGauge(0);
+            const add=n=>bytes+=n;
+            const streams=[0,1,2,3].map(async()=>{
+                try{while(!ctl.signal.aborted)await worker(add,ctl.signal);}
+                catch(e){}
+            });
+            const pinger=(async()=>{
+                while(!ctl.signal.aborted){
+                    try{pings.push(await pingOnce(ctl.signal));$id(pingId).textContent=median(pings);}catch(e){}
+                    await new Promise(r=>setTimeout(r,700));
+                }
+            })();
+            await new Promise(done=>{
+                const timer=setInterval(()=>{
+                    const now=performance.now();
+                    // skip the first 1.5s warm-up once data is flowing
+                    if(!base&&now-start>1500&&bytes){base=bytes;baseT=now;}
+                    const b=base&&bytes>base?bytes-base:bytes;
+                    const t=base&&bytes>base?baseT:start;
+                    mbps=b*8/((now-t)/1000)/1e6;
+                    setSpeedGauge(mbps);$id(outId).textContent=mbps.toFixed(2);
+                    if(now-start>10000){clearInterval(timer);done();}
+                },150);
+            });
+            ctl.abort();
+            await Promise.allSettled([...streams,pinger]);
+            if(!bytes)throw new Error('no data');
+            return mbps;
+        }
+        async function downloadWorker(add,signal){
+            const r=await fetch(`${CF}/__down?bytes=25000000&cb=${Math.random()}`,{cache:'no-store',signal});
+            if(!r.ok)throw new Error('download');
+            const reader=r.body.getReader();
+            for(;;){const{done,value}=await reader.read();if(done)break;add(value.length);}
+        }
+        let upSize=250000;
+        async function uploadWorker(add,signal){
+            const n=upSize, t=performance.now();
+            const r=await fetch(`${CF}/__up?cb=${Math.random()}`,{method:'POST',body:'0'.repeat(n),signal});
+            if(!r.ok)throw new Error('upload');
+            await r.arrayBuffer();
+            add(n);
+            if(performance.now()-t<1000)upSize=Math.min(4000000,n*2);
+        }
+        function updateVideoQuality(mbps){
+            const q=mbps>=100?'8K':mbps>=25?'4K':mbps>=8?'1080p':mbps>=5?'720p':'';
+            $id('video-quality-summary').textContent=q?`Good for ${q} video streaming`:'HD video may buffer';
+        }
+        async function loadNetworkInfo(){
+            try{
+                const d=await (await fetch('https://ipwho.is/')).json();
+                if(!d.success)throw new Error('lookup');
+                $id('net-isp').textContent=d.connection.isp;
+                $id('net-ip').textContent=d.ip;
+            }catch(e){$id('net-isp').textContent='ISP not available';}
+            try{
+                const t=await (await fetch(`${CF}/cdn-cgi/trace`)).text();
+                const m=t.match(/colo=(\w+)/);
+                if(m)$id('net-server').textContent=({MAA:'Chennai',BLR:'Bengaluru',BOM:'Mumbai',DEL:'New Delhi',HYD:'Hyderabad'})[m[1]]||m[1];
+            }catch(e){}
+        }
+        async function runInternetSpeedTest(){
+            const box=$id('ost'), status=$id('speed-test-status'), btn=$id('speed-test-btn');
+            if(box.classList.contains('run'))return;
+            box.classList.add('run');btn.disabled=true;btn.textContent='TESTING…';window.zsBusy=true;
+            ['net-download','net-upload','net-ping','ping-down','ping-up'].forEach(i=>$id(i).textContent='—');
+            $id('video-quality-summary').textContent='';
+            let msg='Test complete', down=0;
+            try{
+                status.textContent='Checking ping…';
+                const p=[];for(let i=0;i<6;i++)p.push(await pingOnce(AbortSignal.timeout(8000)));
+                $id('net-ping').textContent=median(p);
+                status.textContent='Testing download…';
+                down=await measure(downloadWorker,'net-download','ping-down','#2fe6e0');
+                updateVideoQuality(down);
+                status.textContent='Testing upload…';upSize=250000;
+                try{await measure(uploadWorker,'net-upload','ping-up','#b56bff');}
+                catch(e){$id('net-upload').textContent='N/A';msg='Upload test failed';}
+            }catch(e){console.warn(e);msg='Test failed. Check your internet and try again';}
+            status.textContent=msg;
+            box.classList.remove('run');
+            btn.disabled=false;window.zsBusy=false;setSpeedGauge(down);
+            btn.textContent='TEST AGAIN';
+        }
+        async function setBackgroundTheme(theme){document.body.classList.remove('bg-theme-royal','bg-theme-ocean','bg-theme-aurora','bg-theme-carbon','bg-theme-sunset');document.body.classList.add('bg-theme-'+theme)}
+        loadNetworkInfo();
+
+        let currentModalPkg = '';
+        let modalBasePrice = 0;
+
+        function openPackageModal(pkgName, basePrice) {
+            currentModalPkg = pkgName;
+            modalBasePrice = basePrice;
+            document.getElementById('modalPkgTitle').textContent = pkgName;
+            document.getElementById('modalPriceInput').value = basePrice;
+            document.getElementById('modalPriceWrap').classList.toggle('hidden', basePrice <= 0);
+            const needs = document.getElementById('modalServiceNeed');
+            const hint = document.getElementById('modalServiceHint');
+            const lower = pkgName.toLowerCase();
+            let choices = ['Custom design / development','Features and workflow discussion','Installation and setup','Consultation and availability'];
+            let note = 'Tell us what you need for this selected service.';
+            if (lower.includes('software') || lower.includes('erp') || lower.includes('crm') || lower.includes('app') || lower.includes('web')) {
+                choices = ['New software / website development','Add features to existing software','Android / iOS application','Admin panel / customer portal','Database, API or cloud integration','Maintenance and technical support'];
+                note = 'Selected software / web service: specify modules, users, platform and required features.';
+            } else if (lower.includes('motion') || lower.includes('video') || lower.includes('ident') || lower.includes('logo') || lower.includes('promo')) {
+                choices = ['Logo animation / reveal','Motion graphics / title animation','2D / 3D VFX sequence','Corporate promo / channel ident','Social media video / advertisement'];
+                note = 'Selected creative service: mention duration, reference style, text and delivery format.';
+            } else if (lower.includes('blackmagic') || lower.includes('decklink') || lower.includes('cloud')) {
+                choices = ['Blackmagic DeckLink card enquiry','Capture / playback setup','Cloud workflow / remote access','Adobe Creative Cloud setup','Compatibility and availability check'];
+                note = 'No fixed rate is displayed for this service. Share your card model, system and workflow requirements for an enquiry.';
+            } else if (lower.includes('gaming') || lower.includes('system') || lower.includes('pc')) {
+                choices = ['Custom gaming PC build','Video editing / 3D workstation','Hardware upgrade','Troubleshooting / service','Parts and compatibility enquiry'];
+                note = 'Selected PC service: mention your budget, usage and preferred components.';
+            }
+            needs.innerHTML = choices.map(x => `<option>${x}</option>`).join('');
+            hint.textContent = note;
+            document.getElementById('modalCustNotes').placeholder = note;
+            updateModalTotal();
+            document.getElementById('package-edit-modal').classList.remove('hidden');
+            selectPackage(pkgName, basePrice);
+        }
+
+        function closePackageModal() {
+            document.getElementById('package-edit-modal').classList.add('hidden');
+        }
+
+        function updateModalTotal() {
+            const price = parseInt(document.getElementById('modalPriceInput').value, 10) || 0;
+            document.getElementById('modalTotalVal').textContent = price > 0 ? `₹${price.toLocaleString()}` : 'Contact for quote';
+        }
+
+        function getModalQuoteData() {
+            const price = parseInt(document.getElementById('modalPriceInput').value, 10) || 0;
+            const name = document.getElementById('modalCustName').value.trim() || 'Valued Client';
+            const phone = document.getElementById('modalCustPhone').value.trim() || 'Not provided';
+            const notes = document.getElementById('modalCustNotes').value.trim() || 'None';
+
+            const requirement = document.getElementById('modalServiceNeed').value;
+            const total = price;
+            return { name, phone, pkgName: currentModalPkg, editedBasePrice: price, upgradesText: 'None', requirement, total, notes };
+        }
+
+        function formatModalMessage(d) {
+            return `Hello Santhosh (zoomsanthosh),\n\nClient Name: ${d.name}\nPhone: ${d.phone}\nPackage / Service: ${d.pkgName}\nRequirement: ${d.requirement}\nQuoted Price: ${d.total ? `₹${d.total}` : 'No fixed rate – please provide details'}\nNotes: ${d.notes}`;
+        }
+
+        function sendModalWhatsApp() {
+            const d = getModalQuoteData();
+            window.open(`https://wa.me/918925677583?text=${encodeURIComponent(formatModalMessage(d))}`, '_blank', 'noopener');
+            showToast('Opening WhatsApp to 8925677583 with customized quote!');
+            closePackageModal();
+        }
+
+        function sendModalEmail() {
+            const d = getModalQuoteData();
+            const subject = encodeURIComponent(`Custom Package Quote (${d.pkgName}) - ₹${d.total} from ${d.name}`);
+            const body = encodeURIComponent(formatModalMessage(d));
+            window.location.href = `mailto:zoomsanthosh@gmail.com?subject=${subject}&body=${body}`;
+            showToast('Opening mail client for zoomsanthosh@gmail.com!');
+            closePackageModal();
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 3200);
+        }
+
+        const snowCanvas = document.getElementById('snow-canvas');
+        const snowCtx = snowCanvas.getContext('2d');
+        const sparkleCanvas = document.getElementById('fx-sparkle-canvas');
+        const sparkleCtx = sparkleCanvas.getContext('2d');
+
+        let sw = snowCanvas.width = sparkleCanvas.width = window.innerWidth;
+        let sh = snowCanvas.height = sparkleCanvas.height = window.innerHeight;
+        let windGust = 0;
+
+        const flakes = Array.from({ length: 130 }, () => {
+            const layer = Math.random();
+            return {
+                x: Math.random() * sw,
+                y: Math.random() * sh,
+                r: layer > 0.78 ? Math.random() * 2.5 + 2.2 : Math.random() * 1.6 + 0.7,
+                speed: layer > 0.78 ? Math.random() * 1.3 + 0.85 : Math.random() * 0.8 + 0.35,
+                drift: Math.random() * 1.1 + 0.25,
+                swayOffset: Math.random() * Math.PI * 2,
+                alpha: layer > 0.78 ? Math.random() * 0.5 + 0.45 : Math.random() * 0.5 + 0.25,
+                tint: Math.random() > 0.72 ? 'gold' : 'frost'
+            };
+        });
+
+        const sparkles = Array.from({ length: 34 }, () => ({
+            x: Math.random() * sw,
+            y: Math.random() * sh,
+            size: Math.random() * 2.4 + 1,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.04 + 0.015,
+            hue: ['#ffd700', '#00f3ff', '#00ff88', '#ff5500'][Math.floor(Math.random() * 4)]
+        }));
+
+        let lastBg=0;
+        function drawSnowAndSparkles(now=0) {
+            requestAnimationFrame(drawSnowAndSparkles);
+            if (window.zsBusy || document.hidden || now-lastBg<33) return;
+            lastBg=now;
+            const step=innerWidth<768?3:1;
+            snowCtx.clearRect(0,0,sw,sh);
+            for(let i=0;i<flakes.length;i+=step){
+                const f=flakes[i];
+                f.swayOffset+=0.03; f.y+=f.speed*2; f.x+=Math.sin(f.swayOffset)*f.drift*2;
+                if(f.y>sh+10){f.y=-10;f.x=Math.random()*sw;}
+                snowCtx.fillStyle=`hsla(${(f.x/sw*360+now/30)%360},90%,75%,${f.alpha})`;
+                snowCtx.beginPath();snowCtx.arc(f.x,f.y,f.r,0,Math.PI*2);snowCtx.fill();
+            }
+            sparkleCtx.clearRect(0,0,sw,sh);
+        }
+
+        const cursorRing = document.getElementById('custom-cursor');
+        const cursorDot = document.getElementById('custom-cursor-dot');
+        const spotlightEl = document.getElementById('cursor-spotlight');
+        let lastTrailTime = 0;
+        let ringX = window.innerWidth / 2;
+        let ringY = window.innerHeight / 2;
+        let targetX = ringX;
+        let targetY = ringY;
+
+        document.addEventListener('mousemove', (e) => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+            if (cursorDot) {
+                cursorDot.style.left = `${targetX}px`;
+                cursorDot.style.top = `${targetY}px`;
+            }
+            if (spotlightEl) {
+                spotlightEl.style.setProperty('--mx', `${targetX}px`);
+                spotlightEl.style.setProperty('--my', `${targetY}px`);
+            }
+            const now = performance.now();
+            if (false) {
+                spawnTrailParticle(targetX, targetY, false);
+                lastTrailTime = now;
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            
+        });
+        document.addEventListener('click', (e) => {
+            const burst = document.createElement('span'); burst.className = 'sa-click-burst';
+            burst.style.left = `${e.clientX}px`; burst.style.top = `${e.clientY}px`;
+            document.body.appendChild(burst); setTimeout(() => burst.remove(), 620);
+        }, {passive:true});
+
+        function animateCursorRing() {
+            ringX += (targetX - ringX) * 0.62;
+            ringY += (targetY - ringY) * 0.62;
+            if (cursorRing) {
+                cursorRing.style.left = `${ringX}px`;
+                cursorRing.style.top = `${ringY}px`;
+            }
+            requestAnimationFrame(animateCursorRing);
+        }
+
+        function bindInteractiveMouseEffects() {
+            if (window.matchMedia('(hover: none)').matches) return;
+            const interactives = document.querySelectorAll('a, button, input, select, textarea, .glass-panel, .magnetic-el');
+            interactives.forEach((el) => {
+                el.addEventListener('mouseenter', () => { if (cursorRing) cursorRing.classList.add('cursor-hover'); });
+                el.addEventListener('mouseleave', () => {
+                    if (cursorRing) cursorRing.classList.remove('cursor-hover');
+                    el.style.transform = '';
+                });
+                el.addEventListener('mousemove', (ev) => {
+                    const rect = el.getBoundingClientRect();
+                    const dx = (ev.clientX - rect.left) / rect.width - 0.5;
+                    const dy = (ev.clientY - rect.top) / rect.height - 0.5;
+                    if (el.classList.contains('magnetic-el')) {
+                        el.style.transform = `translate(${(dx * 10).toFixed(1)}px, ${(dy * 10).toFixed(1)}px) scale(1.03)`;
+                    } else if (el.classList.contains('glass-panel')) {
+                        el.style.transform = `translateY(-4px) rotateX(${(-dy * 5).toFixed(2)}deg) rotateY(${(dx * 5).toFixed(2)}deg)`;
+                    }
+                });
+            });
+        }
+
+        function spawnTrailParticle(x, y, isBurst) {
+            const p = document.createElement('div');
+            p.className = 'cursor-particle';
+            const size = isBurst ? (Math.random() * 6 + 3.5) : (Math.random() * 5 + 2.5);
+            const palette = ['#ffd700', '#00f3ff', '#b026ff', '#00ff88', '#ff5500'];
+            const col = palette[Math.floor(Math.random() * palette.length)];
+            const angle = Math.random() * Math.PI * 2;
+            const dist = isBurst ? (Math.random() * 38 + 14) : (Math.random() * 14 + 4);
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.left = `${x - size / 2}px`;
+            p.style.top = `${y - size / 2}px`;
+            p.style.setProperty('--dx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+            p.style.setProperty('--dy', `${(Math.sin(angle) * dist - 10).toFixed(1)}px`);
+            p.style.backgroundColor = col;
+            p.style.boxShadow = `0 0 10px ${col}`;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 650);
+        }
+
+        const ribbonMessages = [
+            '⚡ TV Idents, Logo Reveals, Custom PCs & Broadcast Workflow Consultation',
+            '🎮 System Builder & Gaming Rig Tuning + Sales & Service • Call 8925677583 / 9566863420',
+            '💻 Web Design, Custom Software Solutions & Business Development • Email: zoomsanthosh@gmail.com'
+        ];
+        let ribbonIdx = 0;
+        setInterval(() => {
+            ribbonIdx = (ribbonIdx + 1) % ribbonMessages.length;
+            const el = document.getElementById('animated-ribbon-text');
+            if (el) el.textContent = ribbonMessages[ribbonIdx];
+        }, 4200);
+
+        function selectPackage(pkgName, price) {
+            const select = document.getElementById('calcPackage');
+            for (const opt of select.options) {
+                if (opt.value.startsWith(pkgName + '|')) {
+                    select.value = opt.value;
+                    break;
+                }
+            }
+            document.getElementById('editableBasePrice').value = price;
+            document.getElementById('editableBasePrice').disabled = price <= 0;
+            document.getElementById('editableBasePrice').placeholder = price <= 0 ? 'No fixed rate – enquiry only' : '';
+            recalculateFromBase();
+        }
+
+        function onPackageDropdownChange() {
+            const [, baseStr] = document.getElementById('calcPackage').value.split('|');
+            const price = parseInt(baseStr, 10) || 0;
+            document.getElementById('editableBasePrice').value = price;
+            document.getElementById('editableBasePrice').disabled = price <= 0;
+            document.getElementById('editableBasePrice').placeholder = price <= 0 ? 'No fixed rate – enquiry only' : '';
+            recalculateFromBase();
+        }
+
+        function recalculateFromBase() {
+            const [pkgName] = document.getElementById('calcPackage').value.split('|');
+            const basePrice = Math.max(0, parseInt(document.getElementById('editableBasePrice').value, 10) || 0);
+            const summaryList = document.getElementById('summaryList');
+            const amount = basePrice ? `₹${basePrice.toLocaleString()}` : 'Contact for quote';
+            summaryList.innerHTML = `<div class="flex justify-between"><span>${pkgName}:</span><span class="font-bold text-white">${amount}</span></div><div class="text-gray-400 pt-1">No extra upgrade fees are added. Share your requirements for a custom quote.</div>`;
+            document.getElementById('editablePrice').value = basePrice;
+        }
+
+        function getQuoteData() {
+            const [pkgName] = document.getElementById('calcPackage').value.split('|');
+            const basePrice = parseInt(document.getElementById('editableBasePrice').value, 10) || 0;
+            const finalPrice = parseInt(document.getElementById('editablePrice').value, 10) || 0;
+            const name = document.getElementById('custName').value.trim() || 'Valued Client';
+            const phone = document.getElementById('custPhone').value.trim() || 'Not provided';
+            const notes = document.getElementById('custNotes').value.trim() || 'None';
+            return { name, phone, pkgName, basePrice, finalPrice, notes, addonsText: 'None' };
+        }
+
+        function formatQuoteMessage(d) {
+            return `Hello Santhosh (zoomsanthosh),\n\nClient: ${d.name}\nPhone: ${d.phone}\nPackage: ${d.pkgName}\nEdited Base Price: ₹${d.basePrice}\nAdd-ons: ${d.addonsText}\nProposed Estimate: ₹${d.finalPrice}\nNotes: ${d.notes}`;
+        }
+
+        function sendQuoteWhatsApp() {
+            window.open(`https://wa.me/918925677583?text=${encodeURIComponent(formatQuoteMessage(getQuoteData()))}`, '_blank', 'noopener');
+            showToast('Opening WhatsApp to 8925677583 with your quote!');
+        }
+
+        function sendQuoteEmail() {
+            const d = getQuoteData();
+            const subject = encodeURIComponent(`Quote Inquiry (${d.pkgName}) - ₹${d.finalPrice} from ${d.name}`);
+            const body = encodeURIComponent(formatQuoteMessage(d));
+            window.location.href = `mailto:zoomsanthosh@gmail.com?subject=${subject}&body=${body}`;
+            showToast('Opening mail client for zoomsanthosh@gmail.com!');
+        }
+
+        function copyQuoteText() {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = formatQuoteMessage(getQuoteData());
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            tempArea.remove();
+            showToast('Quote summary copied to clipboard!');
+        }
+
+        function handleDirectEmail(e) {
+            e.preventDefault();
+            const name = document.getElementById('quickName').value.trim();
+            const email = document.getElementById('quickEmail').value.trim();
+            const msg = document.getElementById('quickMsg').value.trim();
+            window.location.href = `mailto:zoomsanthosh@gmail.com?subject=${encodeURIComponent(`Direct Message from ${name}`)}&body=${encodeURIComponent(`Name: ${name}\nReply Email: ${email}\n\nMessage:\n${msg}`)}`;
+            showToast('Email draft prepared for zoomsanthosh@gmail.com');
+        }
+
+        (function(){
+            const g=id=>document.getElementById(id), cv=g('lm-canvas'), x=cv.getContext('2d');
+            let logo=null, start=performance.now(), recording=false, visible=false, running=false;
+            const ease=p=>1-Math.pow(1-Math.min(1,Math.max(0,p)),3);
+            const mime=['video/mp4;codecs=avc1.42E01E','video/mp4','video/webm;codecs=vp9','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+            const ext=mime&&mime.startsWith('video/mp4')?'MP4':'WebM';
+            g('lm-save').textContent=mime?`Download ${ext} video`:'Download not supported';
+            g('lm-save').disabled=!mime||!cv.captureStream;
+            const ANIM=['Zoom in','Zoom out','Slide up','Slide down','Slide left','Slide right','Spin','Bounce','Flip','Swing','Drop','Pulse','Elastic','Roll','Wipe','Blur in','Flicker','Wave','Rise','Twist'];
+            const TSTY=['Clean','Outline','Neon','3D','Gradient','Rainbow','Boxed','Underline','Spaced','Gold'];
+            const LAY=['Centre','Left','Right','Text on top','Ring','Frame'];
+            const BGS=['Gradient','Radial','Particles','Rays','Rings','Waves','Grid','Stripes','Bokeh','Stars','Hexagons','Confetti','Bars','Spiral','Aurora','Squares','Rain','Triangles','Tunnel','Spotlight'];
+            const num=id=>Math.min(1200,Math.max(1,parseInt(g(id).value)||1));
+            const design=n=>{const i=(n-1)*221%1200;return {a:i%20,s:Math.floor(i/20)%10,l:Math.floor(i/200)%6};};
+            function paintBg(x,W,H,n,t,own){
+                const type=(n-1)%20, h=(Math.floor((n-1)/20)*6)%360, m=Math.min(W,H), u=m/100, TAU=Math.PI*2;
+                const c1=own?g('lm-c1').value:`hsl(${h},70%,12%)`, c2=own==='2'?c1:own?g('lm-c2').value:`hsl(${(h+50)%360},75%,34%)`;
+                const hi=(i=0,a=.5)=>`hsla(${(h+120+i*9)%360},90%,68%,${a})`;
+                const gr=type===1?x.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*.7):x.createLinearGradient(0,0,W,H);
+                gr.addColorStop(0,type===1?c2:c1);gr.addColorStop(1,type===1?c1:c2);
+                x.save();x.fillStyle=gr;x.fillRect(0,0,W,H);x.lineWidth=u*.5;
+                const R=i=>{const v=Math.sin(i*91.7+n)*43758.5;return v-Math.floor(v);};
+                const dot=(px,py,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(px,py,r,0,TAU);x.fill();};
+                const poly=(px,py,r,k,rot)=>{x.beginPath();for(let j=0;j<=k;j++){const q=rot+j*TAU/k;x.lineTo(px+Math.cos(q)*r,py+Math.sin(q)*r);}x.stroke();};
+                const fall=(i,sp)=>((R(i+7)*H+t*sp*(.5+R(i)))%(H+20*u))-10*u;
+                if(type===2)for(let i=0;i<60;i++)dot(R(i)*W,H-fall(i,.05),u*(.3+R(i+3)),hi(i,.7));
+                if(type===3){x.translate(W/2,H/2);x.rotate(t/4000);x.fillStyle=hi(0,.12);for(let i=0;i<12;i++){x.rotate(TAU/12);x.beginPath();x.moveTo(0,0);x.lineTo(W+H,-8*u);x.lineTo(W+H,8*u);x.fill();}}
+                if(type===4)for(let i=0;i<9;i++){x.strokeStyle=hi(i,.35);x.beginPath();x.arc(W/2,H/2,(i*12*u+t*.02)%(108*u)+1,0,TAU);x.stroke();}
+                if(type===5)for(let i=0;i<5;i++){x.fillStyle=hi(i*4,.16);x.beginPath();x.moveTo(0,H);for(let px=0;px<=W+20;px+=20)x.lineTo(px,H*(.55+i*.09)+Math.sin(px/(14*u)+t/600+i)*5*u);x.lineTo(W,H);x.fill();}
+                if(type===6){x.strokeStyle=hi(0,.3);for(let px=(t/40)%(10*u);px<W;px+=10*u){x.beginPath();x.moveTo(px,0);x.lineTo(px,H);x.stroke();}for(let py=(t/40)%(10*u);py<H;py+=10*u){x.beginPath();x.moveTo(0,py);x.lineTo(W,py);x.stroke();}}
+                if(type===7){x.strokeStyle=hi(0,.14);x.lineWidth=7*u;for(let px=-H+(t/25)%(18*u);px<W;px+=18*u){x.beginPath();x.moveTo(px,H);x.lineTo(px+H,0);x.stroke();}}
+                if(type===8)for(let i=0;i<22;i++)dot(R(i)*W+Math.sin(t/900+i)*4*u,R(i+30)*H,u*(3+R(i+5)*9),hi(i,.14));
+                if(type===9)for(let i=0;i<110;i++)dot(R(i)*W,R(i+200)*H,u*(.15+R(i+9)*.4),`rgba(255,255,255,${.3+.7*Math.abs(Math.sin(t/500+i))})`);
+                if(type===10)for(let r=0;r*13*u<H+13*u;r++)for(let c=0;c*15*u<W+15*u;c++){x.strokeStyle=hi(r+c,.1+.25*Math.abs(Math.sin(t/900+r+c)));poly(c*15*u+(r%2)*7.5*u,r*13*u,8*u,6,Math.PI/6);}
+                if(type===11)for(let i=0;i<70;i++){x.save();x.translate(R(i)*W,fall(i,.12));x.rotate(t/300+i);x.fillStyle=hi(i*5,.8);x.fillRect(-u,-u*.5,2*u,u);x.restore();}
+                if(type===12)for(let i=0;i<32;i++){const v=H*(.08+.3*Math.abs(Math.sin(t/500+i*.7+n)));x.fillStyle=hi(i,.3);x.fillRect(i*W/32,H-v,W/40,v);}
+                if(type===13)for(let i=1;i<150;i++){const q=i*.32+t/1500,r=i*.55*u;dot(W/2+Math.cos(q)*r,H/2+Math.sin(q)*r,u*.7,hi(i*.3,.55));}
+                if(type===14)for(let i=0;i<4;i++){x.strokeStyle=hi(i*6,.18);x.lineWidth=13*u;x.beginPath();for(let px=0;px<=W+30;px+=30)x.lineTo(px,H*(.2+i*.2)+Math.sin(px/(30*u)+t/1100+i*2)*13*u);x.stroke();}
+                if(type===15)for(let i=0;i<22;i++){x.strokeStyle=hi(i,.4);poly(R(i)*W,H-fall(i,.03),u*(3+R(i+4)*7),4,t/1500+i);}
+                if(type===16){x.strokeStyle=hi(0,.45);x.lineWidth=u*.3;for(let i=0;i<90;i++){const px=R(i)*W,py=fall(i,.5);x.beginPath();x.moveTo(px,py);x.lineTo(px-u,py+6*u);x.stroke();}}
+                if(type===17)for(let i=0;i<26;i++){x.strokeStyle=hi(i,.35);poly(R(i)*W,R(i+50)*H,u*(3+R(i+8)*9),3,t/1200*(i%2?1:-1)+i);}
+                if(type===18)for(let i=0;i<12;i++){x.strokeStyle=hi(i,.35);const r=(i*11*u+t*.04)%(132*u);poly(W/2,H/2,r+1,4,Math.PI/4+r/(200*u));}
+                if(type===19)for(let i=0;i<3;i++){const px=W*(.2+i*.3)+Math.sin(t/900+i*2)*W*.15,sp=x.createRadialGradient(px,H*.4,0,px,H*.4,45*u);sp.addColorStop(0,hi(i*8,.45));sp.addColorStop(1,hi(i*8,0));x.fillStyle=sp;x.fillRect(0,0,W,H);}
+                x.restore();
+            }
+            function paintFront(x,W,H,n,t){
+                const {a,s:st,l}=design(n), m=Math.min(W,H), p=ease(t/1300), r=1-p, font=g('lm-font').value, tc=g('lm-tc').value;
+                const ls=m*g('lm-ls').value/100, side=(l===1||l===2)&&logo&&W>=H;
+                let lx=W/2, ly=H*.36, tx=W/2, ty=logo?ly+ls/2+m*.12:H*.47, tw=W*.86;
+                if(l===3&&logo){ty=H*.2;ly=H*.62;}
+                if(side){lx=W*(l===1?.25:.75);tx=W*(l===1?.65:.35);ly=H*.5;ty=H*.47;tw=W*.52;}
+                x.save();
+                if(l===4&&logo){x.strokeStyle=tc;x.lineWidth=m*.006;x.beginPath();x.arc(lx,ly,ls*.68,-Math.PI/2,-Math.PI/2+p*Math.PI*2);x.stroke();}
+                if(l===5){x.strokeStyle=tc;x.lineWidth=m*.008;const k=m*.04;x.globalAlpha=p;x.strokeRect(k,k,W-2*k,H-2*k);}
+                x.restore();
+                if(logo){
+                    const k=ls/Math.max(logo.width,logo.height), w=logo.width*k, h=logo.height*k;
+                    x.save();x.globalAlpha=p;x.translate(lx,ly);
+                    if(a===0)x.scale(.2+.8*p,.2+.8*p);
+                    if(a===1)x.scale(1+r*2,1+r*2);
+                    if(a===2)x.translate(0,r*H*.4);
+                    if(a===3)x.translate(0,-r*H*.4);
+                    if(a===4)x.translate(r*W*.5,0);
+                    if(a===5)x.translate(-r*W*.5,0);
+                    if(a===6){x.rotate(r*Math.PI*2);x.scale(p+.01,p+.01);}
+                    if(a===7)x.translate(0,-Math.abs(Math.cos(t/220))*Math.max(0,1-t/1800)*H*.25);
+                    if(a===8)x.scale(Math.cos(r*Math.PI*3)||.01,1);
+                    if(a===9)x.rotate(Math.sin(t/180)*Math.max(0,1-t/2200)*.6);
+                    if(a===10){x.translate(0,-r*r*H*.8);x.scale(1+r*.2,1-r*.2);}
+                    if(a===11){const k2=1+Math.sin(t/220)*.05;x.scale(k2,k2);}
+                    if(a===12){const k2=t<1800?1-Math.exp(-t/260)*Math.cos(t/90):1;x.scale(k2+.01,k2+.01);}
+                    if(a===13){x.translate(-r*W*.5,0);x.rotate(-r*Math.PI*4);}
+                    if(a===14){x.beginPath();x.rect(-w/2,-h/2,w*p,h);x.clip();}
+                    if(a===15)x.filter=`blur(${r*30}px)`;
+                    if(a===16&&t<1300)x.globalAlpha=Math.floor(t/90)%2?p:.1;
+                    if(a===17)x.translate(0,Math.sin(t/250)*m*.02);
+                    if(a===18){x.translate(0,r*m*.08);x.scale(1,p+.01);}
+                    if(a===19){x.rotate(r*-1.5);x.translate(r*-W*.3,0);}
+                    x.drawImage(logo,-w/2,-h/2,w,h);x.restore();
+                }
+                const q=ease((t-800)/900);
+                let name=g('lm-text').value, fs=m*.1;
+                if(a===14)name=name.slice(0,Math.floor(Math.max(0,t-600)/90));
+                if(st===8)name=name.split('').join('\u200a\u200a');
+                x.save();x.globalAlpha=q;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+                x.font=`800 ${fs}px ${font}`;
+                const tWidth=x.measureText(name).width;
+                if(tWidth>tw){fs*=tw/tWidth;x.font=`800 ${fs}px ${font}`;}
+                const w=Math.min(tWidth,tw), y=ty+(1-q)*m*.05;
+                x.fillStyle=tc;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=14;
+                if(st===1){x.strokeStyle=tc;x.lineWidth=fs*.04;x.strokeText(name,tx,y);}
+                else{
+                    if(st===2){x.shadowColor=tc;x.shadowBlur=35;}
+                    if(st===3){x.shadowBlur=0;x.fillStyle='#000';for(let i=8;i>0;i--)x.fillText(name,tx+i*fs*.012,y+i*fs*.012);x.fillStyle=tc;}
+                    if(st===4||st===5||st===9){const gr=x.createLinearGradient(tx-w/2,y-fs/2,tx+w/2,y+fs/2);
+                        const cs=st===4?[tc,'#8ad8ff']:st===9?['#b8860b','#fff3b0','#d4a017']:[0,1,2,3,4].map(i=>`hsl(${(i*70+t/12)%360},95%,65%)`);
+                        cs.forEach((c,i)=>gr.addColorStop(i/(cs.length-1),c));x.fillStyle=gr;}
+                    if(st===6){const f=x.fillStyle;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(tx-w/2-fs*.3,y-fs*.7,w+fs*.6,fs*1.4);x.fillStyle=f;}
+                    x.fillText(name,tx,y);
+                    if(st===7)x.fillRect(tx-w*q/2,y+fs*.65,w*q,fs*.09);
+                }
+                x.shadowBlur=14;x.shadowColor='rgba(0,0,0,.55)';x.fillStyle=tc;
+                x.globalAlpha=ease((t-1700)/900);
+                x.font=`400 ${m*.046}px ${font}`;
+                x.fillText(g('lm-tag').value,tx,ty+m*.115,tw);
+                x.restore();
+            }
+            function draw(t){
+                paintBg(x,cv.width,cv.height,num('lm-bn'),t,g('lm-own').value);
+                paintFront(x,cv.width,cv.height,num('lm-dn'),t);
+            }
+            function grid(k){
+                const n=num('lm-'+k), first=n-(n-1)%12, box=g(`lm-${k}-grid`), d=design(num('lm-dn'));
+                g('lm-dn-name').textContent=`: ${ANIM[d.a]}, ${TSTY[d.s]}, ${LAY[d.l]}`;
+                g('lm-bn-name').textContent=': '+BGS[(num('lm-bn')-1)%20];
+                box.textContent='';
+                for(let i=first;i<first+12&&i<=1200;i++){
+                    const b=document.createElement('button'), c=document.createElement('canvas'), cx=c.getContext('2d');
+                    b.type='button';b.setAttribute('aria-pressed',i===n);b.setAttribute('aria-label',`${k==='dn'?'Design':'Background'} ${i}`);
+                    c.width=160;c.height=90;
+                    paintBg(cx,160,90,k==='bn'?i:num('lm-bn'),2600,g('lm-own').value);
+                    if(k==='dn')paintFront(cx,160,90,i,2600);
+                    b.appendChild(c);box.appendChild(b);
+                    b.onclick=()=>choose(k,i);
+                }
+            }
+            function choose(k,n){g('lm-'+k).value=Math.min(1200,Math.max(1,n));grid('dn');grid('bn');start=performance.now();run();}
+            const STYLES=['Calm','Happy','Corporate','Cinematic','Dance','Lo-fi','Epic','Dreamy','Kids','Festival'];
+            for(let i=1;i<=50;i++)g('lm-music').add(new Option(`${i}. ${STYLES[(i-1)%10]} ${Math.ceil(i/10)}`,i));
+            g('lm-music').add(new Option('My own music','own'));g('lm-music').value='1';
+            let ac=null, ownBuf=null, playing=null;
+            const audio=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();return ac;};
+            // Builds a track from simple synth notes, so no music files are needed
+            function makeMusic(secs,extra){
+                const id=g('lm-music').value; if(id==='0'||(id==='own'&&!ownBuf))return null;
+                const c=audio(), out=c.createGain(), t0=c.currentTime+.05, vol=g('lm-vol').value/100, nodes=[];
+                out.gain.setValueAtTime(vol,t0);out.gain.setValueAtTime(vol,t0+Math.max(0,secs-1.5));out.gain.linearRampToValueAtTime(0,t0+secs);
+                out.connect(c.destination); if(extra)out.connect(extra);
+                const stop=()=>{out.disconnect();nodes.forEach(n=>{try{n.stop();}catch(e){}});};
+                if(id==='own'){const b=c.createBufferSource();b.buffer=ownBuf;b.loop=true;b.connect(out);b.start(t0);b.stop(t0+secs);nodes.push(b);return {stop};}
+                const n=Number(id)-1, st=n%10, v=Math.floor(n/10);
+                const bpm=[70,118,104,80,128,76,92,66,132,140][st]+v*4, beat=60/bpm, root=48+(n*5)%12;
+                const scale=[0,3,6,7].includes(st)?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+                const prog=[[0,4,5,3],[0,5,3,4],[5,3,0,4],[0,3,4,3],[0,2,3,4]][(v+st)%5];
+                const wave=['sine','triangle','triangle','sawtooth','square','sine','sawtooth','sine','square','triangle'][st];
+                const midi=(deg,oct)=>440*Math.pow(2,(root+scale[deg%7]+12*(oct+Math.floor(deg/7))-69)/12);
+                const note=(f,at,len,level,type,slide)=>{
+                    const o=c.createOscillator(), a=c.createGain(); o.type=type; o.frequency.setValueAtTime(f,at);
+                    if(slide)o.frequency.exponentialRampToValueAtTime(slide,at+len);
+                    a.gain.setValueAtTime(0,at);a.gain.linearRampToValueAtTime(level,at+.02);a.gain.exponentialRampToValueAtTime(.001,at+len);
+                    o.connect(a);a.connect(out);o.start(at);o.stop(at+len+.05);nodes.push(o);
+                };
+                const drums=[1,2,4,6,8,9].includes(st);
+                for(let b=0;b*beat<secs;b++){
+                    const at=t0+b*beat, chord=prog[Math.floor(b/4)%4];
+                    if(b%4===0){[0,2,4].forEach(k=>note(midi(chord+k,1),at,beat*4,.07,'triangle'));}
+                    if(b%2===0)note(midi(chord,0),at,beat*1.5,.2,'sine');
+                    for(let h=0;h<2;h++){const step=b*2+h, deg=chord+[0,2,4,7,4,2,5,4][(step*(v+1)+n)%8];
+                        note(midi(deg,2),at+h*beat/2,beat*(st===7||st===0?1.4:.45),wave==='sine'||wave==='triangle'?.12:.04,wave);}
+                    if(drums){note(130,at,.18,.35,'sine',40);note(7000,at+beat/2,.04,.02,'square');}
+                }
+                return {stop};
+            }
+            let playTimer=0;
+            function stopMusic(){if(playing){playing.stop();playing=null;}clearTimeout(playTimer);g('lm-play').textContent='Play music';}
+            g('lm-play').onclick=()=>{
+                if(playing)return stopMusic();
+                playing=makeMusic(15);
+                if(playing){g('lm-play').textContent='Stop music';playTimer=setTimeout(stopMusic,15200);}
+            };
+            g('lm-music').addEventListener('change',stopMusic);
+            g('lm-own-music').addEventListener('change',async e=>{
+                const f=e.target.files[0];if(!f)return;stopMusic();
+                try{ownBuf=await audio().decodeAudioData(await f.arrayBuffer());g('lm-music').value='own';g('lm-note').textContent='Your music is ready.';}
+                catch(err){g('lm-note').textContent='This music file could not be opened. Try an MP3.';}
+            });
+            ['lm-c1','lm-c2'].forEach(i=>g(i).addEventListener('input',()=>{if(!g('lm-own').value)g('lm-own').value=i==='lm-c2'?'1':'2';}));
+            let last=0;
+            function loop(now){
+                if(!visible&&!recording){running=false;return;}
+                requestAnimationFrame(loop);
+                if(now-last<32||(window.zsBusy&&!recording))return;
+                last=now;
+                const t=now-start;
+                draw(recording?t:t%6000);
+            }
+            function run(){if(!running){running=true;requestAnimationFrame(loop);}}
+            new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)run();}).observe(cv);
+            const replay=()=>{start=performance.now();};
+            ['lm-text','lm-tag','lm-font'].forEach(i=>g(i).addEventListener('input',replay));
+            g('lm-size').addEventListener('change',e=>{[cv.width,cv.height]=e.target.value.split('x').map(Number);replay();});
+            g('lm-logo').addEventListener('change',e=>{
+                const f=e.target.files[0];if(!f)return;
+                const im=new Image();
+                im.onload=()=>{logo=im;replay();grid('dn');};
+                im.onerror=()=>{g('lm-note').textContent='This image could not be opened. Try a PNG or JPG.';};
+                im.src=URL.createObjectURL(f);
+            });
+            ['dn','bn'].forEach(k=>g('lm-'+k).addEventListener('change',()=>choose(k,num('lm-'+k))));
+            document.querySelectorAll('.lm-nav button').forEach(b=>b.onclick=()=>choose(b.dataset.k,num('lm-'+b.dataset.k)+Number(b.dataset.d)));
+            ['lm-own','lm-c1','lm-c2','lm-tc','lm-font','lm-text'].forEach(i=>g(i).addEventListener('change',()=>{grid('dn');grid('bn');}));
+            g('lm-auto').addEventListener('click',()=>{
+                const any=()=>1+Math.floor(Math.random()*1200);
+                g('lm-own').value='';g('lm-dn').value=any();choose('bn',any());
+            });
+            g('lm-save').addEventListener('click',()=>{
+                stopMusic();
+                const secs=Number(g('lm-len').value), stream=cv.captureStream(30);
+                let dest=null, song=null;
+                if(g('lm-music').value!=='0'){dest=audio().createMediaStreamDestination();song=makeMusic(secs,dest);if(song)dest.stream.getAudioTracks().forEach(a=>stream.addTrack(a));}
+                const type=song&&ext==='MP4'&&MediaRecorder.isTypeSupported('video/mp4;codecs=avc1.42E01E,mp4a.40.2')?'video/mp4;codecs=avc1.42E01E,mp4a.40.2':song&&ext==='MP4'?'video/mp4':mime;
+                const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5000000}), parts=[];
+                const lock=v=>document.querySelectorAll('#interactive-preview button,#interactive-preview select,#interactive-preview input').forEach(e=>e.disabled=v);
+                rec.ondataavailable=e=>e.data.size&&parts.push(e.data);
+                rec.onstop=()=>{
+                    recording=false;lock(false);if(song)song.stop();
+                    const a=document.createElement('a');
+                    a.href=URL.createObjectURL(new Blob(parts,{type}));
+                    a.download='logo-video.'+ext.toLowerCase();
+                    document.body.appendChild(a);a.click();a.remove();
+                    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+                    g('lm-note').textContent=`${ext} video saved. Check your Downloads folder.`;
+                };
+                lock(true);recording=true;replay();draw(0);run();
+                g('lm-note').textContent=`Recording ${secs} seconds. Keep this page open.`;
+                rec.start(1000);setTimeout(()=>rec.stop(),secs*1000);
+            });
+            draw(2600);grid('dn');grid('bn');
+        })();
+
+        
+
+        function toggleLuxuryBot() {
+            const panel = document.getElementById('chat-window');
+            if (panel) panel.classList.toggle('hidden');
+        }
+
+        function clearBotChat() {
+            const stream = document.getElementById('chat-stream');
+            if (!stream) return;
+            stream.innerHTML = `<div class="flex flex-col items-start"><div class="bg-royalDark border border-goldAccent/30 text-gray-200 p-3 rounded-2xl rounded-tl-none max-w-[90%] shadow-sm"><strong>Santhosh AI:</strong> Welcome to ZOOMSANTHOSH! Ask about our services, software, pricing, or contact details.</div><span class="text-[9px] text-gray-500 mt-1 ml-1">ZOOMSANTHOSH WEBSITE CHAT</span></div>`;
+            if ('speechSynthesis' in window) speechSynthesis.cancel();
+        }
+
+        function appendBotUser(msg) {
+            const stream = document.getElementById('chat-stream');
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-end';
+            row.innerHTML = `<div class="bg-goldAccent text-black font-semibold px-3.5 py-2 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">${escapeBotText(msg)}</div>`;
+            stream.appendChild(row);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        function appendTypingIndicator() {
+            const stream = document.getElementById('chat-stream');
+            const row = document.createElement('div');
+            row.id = 'bot-typing';
+            row.className = 'flex flex-col items-start';
+            row.innerHTML = `
+                <div class="bg-royalDark border border-cyanAccent/30 text-cyanAccent px-4 py-2.5 rounded-2xl rounded-tl-none flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 bg-cyanAccent rounded-full typing-dot"></span>
+                    <span class="w-1.5 h-1.5 bg-cyanAccent rounded-full typing-dot"></span>
+                    <span class="w-1.5 h-1.5 bg-cyanAccent rounded-full typing-dot"></span>
+                    <span class="text-[10px] text-gray-400 ml-1.5">Santhosh AI thinking...</span>
+                </div>`;
+            stream.appendChild(row);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const el = document.getElementById('bot-typing');
+            if (el) el.remove();
+        }
+
+        function appendBotReply(html) {
+            removeTypingIndicator();
+            const stream = document.getElementById('chat-stream');
+            const row = document.createElement('div');
+            row.className = 'flex flex-col items-start';
+            row.innerHTML = `<div class="bg-royalDark border border-goldAccent/30 text-gray-200 px-3.5 py-2.5 rounded-2xl rounded-tl-none max-w-[90%] shadow-md leading-relaxed">${html}</div><span class="text-[9px] text-gray-500 mt-1 ml-1">SANTHOSH AI</span>`;
+            stream.appendChild(row);
+            stream.scrollTop = stream.scrollHeight;
+        }
+
+        // Built-in website information chat. No API file, API key, or backend connection is used.
+        let santhoshAiVoiceEnabled = true;
+
+        function escapeBotText(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        function toggleAiVoice() {
+            santhoshAiVoiceEnabled = !santhoshAiVoiceEnabled;
+            const btn = document.getElementById('ai-voice-toggle');
+            if (btn) btn.innerHTML = santhoshAiVoiceEnabled ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-volume-xmark"></i>';
+            if (!santhoshAiVoiceEnabled && 'speechSynthesis' in window) speechSynthesis.cancel();
+        }
+        function speakAiReply(text, lang) {
+            if (!santhoshAiVoiceEnabled || !('speechSynthesis' in window)) return;
+            const utter = new SpeechSynthesisUtterance(String(text).replace(/<[^>]*>/g,' '));
+            const selected = 'en-US';
+            utter.lang = 'en-US';
+            utter.rate = 1; utter.pitch = 1;
+            speechSynthesis.cancel(); speechSynthesis.speak(utter);
+        }
+        function startAiListening() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) { appendBotReply('Voice input is not supported in this browser. Please type your question.'); return; }
+            const rec = new SpeechRecognition();
+            rec.lang = 'en-US';
+            rec.interimResults = false; rec.maxAlternatives = 1;
+            const mic = document.querySelector('#chat-window button[title="Speak your question"]');
+            if (mic) mic.classList.add('animate-pulse');
+            rec.onresult = e => { const input = document.getElementById('chat-input'); input.value = e.results[0][0].transcript; handleBotInput(); };
+            rec.onerror = () => appendBotReply('Voice recognition is unavailable. Please try again or type your question.');
+            rec.onend = () => { if (mic) mic.classList.remove('animate-pulse'); };
+            rec.start();
+        }
+        function getLocalChatReply(question) {
+            const q = question.toLowerCase();
+            if (/hello|hi|hey|welcome/.test(q)) return 'Hello! Welcome to ZOOMSANTHOSH. Ask me about our services, software, pricing, or contact details.';
+            if (/price|pricing|cost|package|quote/.test(q)) return 'Starting prices: Web & Software ₹28,000; TV Broadcast ₹15,000; Corporate Logo Intro ₹20,000; Motion Graphics ₹18,000; Premium Software ₹35,000; System/Gaming PC service ₹10,000. Final pricing depends on project requirements.';
+            if (/software|erp|crm|billing|application|app/.test(q)) return 'We develop custom Windows software, ERP, CRM, billing, inventory, POS, school/college, hospital, booking, web applications, and business automation solutions. Premium custom software starts at ₹35,000. A final quotation is based on requirements.';
+            if (/motion|video|3d|vfx|logo|animation|broadcast/.test(q)) return 'We offer motion graphics, video editing, 2D/3D design, VFX, logo reveals, TV channel idents, corporate promos, and broadcast graphics.';
+            if (/gaming|pc|computer|hardware|workstation/.test(q)) return 'We can help with custom gaming PCs, video editing and 3D workstations, PC upgrades, and hardware service. Share your budget and intended use through WhatsApp.';
+            if (/contact|phone|whatsapp|email|number|reach/.test(q)) return 'Contact: +91 89256 77583 / +91 95668 63420. Email: zoomsanthosh@gmail.com. Use the WhatsApp link on this website to send an enquiry.';
+            if (/about|who|what do you do|service/.test(q)) return 'ZOOMSANTHOSH provides motion graphics, 3D VFX, video editing, software and website development, TV broadcast solutions, and custom PC building services.';
+            return 'Thanks for your question. I can help with the information published on this website. For a detailed project quotation or confirmation, contact WhatsApp +91 89256 77583 or email zoomsanthosh@gmail.com.';
+        }
+        async function replyToUserQuery(q) {
+            appendTypingIndicator();
+            await new Promise(resolve => setTimeout(resolve, 350));
+            const reply = getLocalChatReply(q);
+            appendBotReply('<strong>ZOOMSANTHOSH:</strong> ' + escapeBotText(reply));
+            speakAiReply(reply);
+        }
+
+        function handleBotInput() {
+            const inp = document.getElementById('chat-input');
+            const val = inp.value.trim();
+            if (!val) return;
+            appendBotUser(val);
+            inp.value = '';
+            replyToUserQuery(val);
+        }
+
+        function botQuickReply(txt) {
+            appendBotUser(txt);
+            replyToUserQuery(txt);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                const panel = document.getElementById('chat-window');
+                if (panel && !panel.classList.contains('hidden')) panel.classList.add('hidden');
+            }
+        });
+
+        document.getElementById('mobile-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach((link) => {
+            link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        window.addEventListener('resize', () => {
+            sw = snowCanvas.width = sparkleCanvas.width = window.innerWidth;
+            sh = snowCanvas.height = sparkleCanvas.height = window.innerHeight;
+        });
+
+        window.onload = function () {
+            const intro = document.getElementById('site-intro');
+
+            if (intro) setTimeout(() => intro.classList.add('is-hidden'), 1900);
+            // Chat stays closed until the visitor taps the floating button once.
+            recalculateFromBase();
+            bindInteractiveMouseEffects();
+            drawSnowAndSparkles();
+                    };
+    </script>
+
+
+<script>
+/* Mouse and touch particles */
+(function(){
+const cv=document.createElement('canvas'), x=cv.getContext('2d');
+cv.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:15000';
+document.body.appendChild(cv);
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;}; size(); addEventListener('resize',size);
+let list=[],on=false,hue=0;
+function add(e,n){
+    for(let i=0;i<n&&list.length<160;i++){hue=(hue+7)%360;
+        list.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,l:1,h:hue,r:2+Math.random()*3});}
+    if(!on){on=true;requestAnimationFrame(step);}
+}
+function step(){
+    x.clearRect(0,0,cv.width,cv.height);
+    list=list.filter(p=>p.l>0);
+    for(const p of list){p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.l-=.028;
+        x.fillStyle=`hsla(${p.h},100%,65%,${Math.max(0,p.l)})`;x.beginPath();x.arc(p.x,p.y,p.r*Math.max(0,p.l),0,7);x.fill();}
+    if(list.length)requestAnimationFrame(step);else on=false;
+}
+addEventListener('pointermove',e=>add(e,2),{passive:true});
+addEventListener('pointerdown',e=>add(e,18),{passive:true});
+addEventListener('touchmove',e=>add(e.touches[0],2),{passive:true});
+})();
+</script>
+
+</body>
+</html>
